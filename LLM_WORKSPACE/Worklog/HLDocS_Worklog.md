@@ -122,6 +122,8 @@ v0.8.0-preview 検証ブランチ
 - マージ済み成果の管理はC案。メインがマージ記録を保持し、スレッドが参照して自身の成果を整理する。マージ記録は一時的な作業管理情報とする。
 - マージ記録の格納場所をLLM_WORKSPACE内に固定する方向で検討する。
 
+- 格納場所は推奨構成で確定。LLM_WORKSPACE/Worklog/savepoint.md、Worklog/thread-merges.md、Threads/<thread-id>/、Threads/<thread-id>/savepoint.md。スレッド一覧はディレクトリから取得し、一覧ファイルは設けない。未使用時は追加領域・ファイルの作成を要求しない。
+
 ### 次工程
 
-固定格納場所の構成を確定する。提案はWorklog/thread-merges.mdとThreads/<thread-id>/savepoint.md。具体的なパスは未承認。SavePoint改善の仕様差分作成は未実施。スレッド機能の仕様本文も未変更。
+スレッド終了条件とマイルストーン到達時の扱いを検討する。SavePoint改善の仕様差分作成は未実施。スレッド機能の仕様本文も未変更。
