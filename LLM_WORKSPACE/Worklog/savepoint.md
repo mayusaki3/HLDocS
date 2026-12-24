@@ -3,7 +3,8 @@
 ## 作業状態
 
 - 作業領域: メイン（develop）
-- 現工程: SavePoint改善・スレッド機能・LLM最適化の仕様設計工程③（Execution Capabilityの責務・粒度案）
+- 現工程: SavePoint改善・スレッド機能・LLM最適化の仕様設計工程④（Core仕様群の修正差分案）
+- 工程④の参照正本固定SHA: 413c66d237b305054ff952e60513820babcf6838
 - 工程③の参照正本固定SHA: 54fdbcc63c907fa5ac57aabcc0a02485643e2434
 - 工程②の参照正本固定SHA: 2446fdba188abfd69ec65405343b19b1034282de
 - 2026-12-23: 照合開始時および終了時のdevelop HEADは固定SHAと一致。
@@ -55,7 +56,7 @@
 - docs/ja-JP/再構成ワーク/仕様/07_Capability/Execution/ファイル書込.md
 - docs/ja-JP/再構成ワーク/仕様/09_Tool/01_Tool仕様.md
 
-## 工程③：Execution Capability責務・粒度案（未確定）
+## 工程③：Execution Capability責務・粒度案（利用者継続指示により工程④の前提とする）
 
 利用者の「進めて」により工程②から継続。develop HEAD 54fdbcc63c907fa5ac57aabcc0a02485643e2434 で開始時・終了時の一致を確認。Capability登録簿、ファイル参照・書込個別仕様、Capability仕様、能力追加ルール、Capability Provider仕様を再取得した。実環境でリポジトリ内ディレクトリの一覧とblob SHAの取得、コミット比較による固定SHAの一致確認を実行できた。削除Toolは仕様上確認できたが、対象を実際に削除する検証は未実施。
 
@@ -77,6 +78,19 @@
 - 追加対象案: Capability登録簿§5.2の追記、およびExecution/ファイル一覧参照.md、Execution/Git参照.md、Execution/ファイル削除.mdの3新規個別仕様。Provider仕様§4の主体共通化とCoreの確認順序は別の仕様修正差分に含める。
 - 3能力への分離、名称とProvider意味条件は今回の提案であり、利用者の確定指示前。仕様本文の変更・能力追加E2E検証は未実施。
 
+## 工程④：Core仕様群修正差分案（2026-12-25）
+
+- 利用者の「進めて」により、工程③の3能力分離を前提に継続した。
+- 固定SHA: 413c66d237b305054ff952e60513820babcf6838。開始時HEAD一致。差分案保存後の比較で、正本変更がなく追加ファイルのみであることを確認。
+- 変更元を再取得し、4文書の章・位置を指定する具体的な修正差分案を作成・保存した。
+- [HLDocS_Core修正差分案.md](./HLDocS_Core修正差分案.md)（blob 205041e33205dade722bfe16712a7bae6ed56615、保存commit 8a28127918c6522181196a73b598b3896093a2f2）。
+- 対象: 01_HLDocSとは.md、02_HLDocSシステム起動条件.md、03_Core仕様.md、05_Core復旧仕様.md。
+- Core仕様には必要なExecution Capability確認（§4.1）、作業領域およびSavePoint（§5.1/5.2）、領域制限（§8）、最適化結果の正本性分離（§9）、移譲準備（§11）、LLM最適化（新§14）等を規定する案を記載。
+- 起動時Core完全性検証自体にGit参照が必要となる場合があるため、個別能力確認を検証後の一律処理にせず、当該操作に先立って行えるようにする。起動判定・正本取得の既存規則を変更せず、能力確認Stateの先行開始も要求しない。
+- 復旧時の作業領域制限、保存結果不明を成功とみなさない扱い、正本変更とLLM_WORKSPACE更新の区別は確定方針から導出した設計案。正本には未反映。Coreセルフ検証のPASS判定や実環境での動作確認は未実施。
+- Core基本制限仕様・Capability Context仕様は既存規則を維持。Coreセルフ検証仕様、LLM_WORKSPACE仕様、State Machine定義、Interaction、Workflow、Capability関連の具体的差分は未作成。
+- 従来の16文書修正とv0.6.1は変更対象外。
+
 ## 次工程
 
-3能力への分離案を確認後、Core仕様群（HLDocSとは、起動条件、Core仕様、関連境界）とLLM_WORKSPACE仕様から修正差分を作成し、Capability登録簿と個別能力仕様の追加案を整合させる。正本変更は承認後。既存16文書修正作業は保留を維持する。
+Core仕様群の差分案を確認後、LLM_WORKSPACE仕様の修正差分を作成する。SavePointの保存契機と格納内容、領域、スレッド開始・再開・マージ・終了、最適化保存・同一結果更新省略・整理、Handoverを具体化する。その後、残るCapability・State Machine・Interaction・Workflowの整合差分およびCoreセルフ検証仕様を作成する。各差分の正本反映は承認後。既存16文書修正作業は保留を維持する。
