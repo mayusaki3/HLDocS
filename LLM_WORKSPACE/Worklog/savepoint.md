@@ -3,14 +3,16 @@
 ## 作業状態
 
 - 作業領域: メイン（develop）
-- 現工程: SavePoint改善・スレッド機能・LLM最適化の仕様設計工程⑤（LLM_WORKSPACE仕様の修正差分案）
+- 現工程: 割込み作業 INT-061（v0.6.1-previewの正式文書生成不成立の調査）
+- 中断中: v0.7.0 SavePoint改善・スレッド機能・LLM最適化の仕様設計工程⑤完了、次工程はCapability関連差分作成。
+- 中断時HEAD: a828068e730a67e62c8cffe6be86c1ffcbaf3975
 - 工程⑤の参照正本固定SHA: c684e61152196b9a3ec689c3bc7193c77eefadda
 - 工程④の参照正本固定SHA: 413c66d237b305054ff952e60513820babcf6838
 - 工程③の参照正本固定SHA: 54fdbcc63c907fa5ac57aabcc0a02485643e2434
 - 工程②の参照正本固定SHA: 2446fdba188abfd69ec65405343b19b1034282de
 - 2026-12-23: 照合開始時および終了時のdevelop HEADは固定SHAと一致。
 - 従来の16文書の整合性修正工程は保留（前チャット報告5/16差分作成、0/16反映、CC対応表全体未復元）。今回の改善と混同しない。
-- v0.6.1（main）は変更対象外。
+- 従来の改善作業ではv0.6.1（main）変更対象外。利用者の2026-12-26付の割込み指示に限り、別作業としてv0.6.1の修正・マージを対象とする。
 - 今回の仕様本文変更: なし。静的・動的自己検証のPASS判定も未実施。
 - 従来の保存ファイル: [HLDocS_Worklog.md](./HLDocS_Worklog.md)（blob 310ede402a55cb98dc6cc8526a03de43c9c17f51、SavePoint・スレッド・LLM最適化の確定事項と工程①）。同ファイルを参照し、本SavePointの最新工程と次工程を優先する。
 - 既存LLM_WORKSPACE仕様§3.3はsavepoint.mdを指定しているが、照合時のWorklogにはHLDocS_Worklog.mdのみ存在したため、本ファイルを新規作成して再開入口を明確にする。過去記録は削除・改変しない。
@@ -105,6 +107,23 @@
 - 一覧取得不能でも明示的なメイン指定により安全に領域が確定できる場合はメインで開始可能とし、不明なスレッドの新規登録・削除・記録整理を行わない。
 - 今回の詳細案は承認・全体検証前。正本本文は未変更。実環境での動作検証も未実施。v0.6.1および従来16文書修正は対象外。
 
-## 次工程
+## 中断作業の再開時の次工程
 
 LLM_WORKSPACE差分案の確認後、関連仕様の整合差分を作成する。まずCapability Provider仕様、HLDocS能力確認Workflow、Capability登録簿および新規3Execution Capability個別仕様（ファイル一覧参照、Git参照、ファイル削除）を対象とする。その後、State Machine・Interaction・Workflowの必要範囲とCoreセルフ検証仕様を整合させる。各差分の正本反映は承認後。既存16文書修正作業は保留を維持する。
+
+## 割込み作業 INT-061（2026-12-26）
+
+利用者指示: 現状をSaveし、SansaClothの別チャットで指摘されたHLDocS 0.6.1-previewの正式文書生成不成立の対応を優先する。
+
+- INT-061-01: 指摘内容の正本照合・評価。
+- INT-061-02: 評価結果をv0.7.0へ反映。現時点の利用者見解はCore非影響、document_type別処理の段階で対応。実際の責務境界は0.7.0正本で確認する。
+- INT-061-03: v0.6.1-previewから修正ブランチを作成し、修正・検証後にマージする。
+- 指摘元: [SansaCloth 6822f5c](https://github.com/mayusaki3/SansaCloth/commit/6822f5cfde1bc81899c0ea8d911523c9710ea192)、[設計統合レビュー](https://github.com/mayusaki3/SansaCloth/blob/6822f5cfde1bc81899c0ea8d911523c9710ea192/LLM_Workspace/Worklog/reference-viewer-phase1-design-review.md)、[Worklog](https://github.com/mayusaki3/SansaCloth/blob/6822f5cfde1bc81899c0ea8d911523c9710ea192/LLM_Workspace/Worklog/reference-viewer.md)。
+- 指摘対象: HLDocS main、報告時SHA 9a2d40c9e000ad3551da2800324bcd571216ddee、mode=apply、operation=new、document_type=spec。
+- P-01: specテンプレートに境界マーカーが欠落。
+- P-02: 共通生成プロンプトにapply/specのrequired inputs判定の再掲不足。
+- P-03: 別共通プロンプトはmeta限定で流用できない。
+- P-04: spec生成プロンプトのPhase 0～7実行規則不足。重複定義の要否も評価。
+- P-05: spec固有仕様の必須定義不足（テンプレート範囲、成立条件、不成立時）。
+- 指摘は未独立検証。報告された問題の妥当性と、実際の生成不能経路、規約自体の問題を分けて評価する。
+- 進捗: 中断作業の保存完了、INT-061-01開始前。次はmain HEADとVERSIONを確認し、固定SHAから共通・個別仕様、テンプレート、生成プロンプトを再取得する。INT-061-02/03未着手。従来v0.7.0の修正差分案は保持し、正本への反映は未実施。
