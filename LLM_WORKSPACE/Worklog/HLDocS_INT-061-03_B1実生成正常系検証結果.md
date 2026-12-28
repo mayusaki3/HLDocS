@@ -10,7 +10,7 @@
 - 対象：HLDocS 0.6.1-preview / hotfix/0.6.1-preview-document-generation
 - 実行環境：隔離Linuxワークスペース、別々の生成セッション（過去会話を渡さず各ケース専用入力を提示、入力外参照とGitHub書込禁止）。同一固定正本をコピーして使用。親側は候補22ファイルのtree/blob SHA一致を確認し、UTF-8バイト列のGit blob SHAを再計算。元正本に対する書込なし。
 - モデル：生成側証跡に記録できた範囲のみ。GPT-6.2ベースの記載あり、具体的バリアント不明。自己申告を適合根拠としない。
-- 中間報告：RT-001～008の合格を先行保存。RT-009～014は本記録時点で判定未確定（実行中を含む）。実ChatGPT UIのコピーを再現したものではない（RT-013別途）。
+- 先行8件の中間保存：`f252866099568ebdc41f85e3786a097472cb7d2d`。後続結果を統合。実行13件、RT-013のみ実UI不備でBLOCKED。実ChatGPT UIのコピーを再現したものではない。
 
 ## 1. 検証結果
 
@@ -24,9 +24,14 @@
 | B1-RT-006 | PASS | meta/new/spec：個別資産を含まない入力で3規範・外枠適合の生成物を取得。 |
 | B1-RT-007 | PASS | meta/template/new：説明文・実体外枠・固定13行の完全一致、生成対象自身は未提供。 |
 | B1-RT-008 | PASS | meta/template/recreate：旧正本の不変メタ・階層等と固定13行は完全一致、指定説明1行のみ追加。 |
-| B1-RT-009～014 | NOT RUN / 判定保留 | 後続実行・検証待ち。 |
+| B1-RT-009 | FAIL | 共通prompt新規：Phase 0～7各1、PROMPT範囲と外枠は存在するが、規範本文の実リンク4箇所が固定候補treeに存在しない。12規約、09 §5.1、07 §6.2の実体検査に不適合。 |
+| B1-RT-010 | FAIL | 共通prompt再作成：doc_idは旧正本と一致、PROMPT境界は正順だが、先頭階層リンク行・タイトル行を欠損し5連続空行。03 §2/4/5、08 §3、07 §6.2に不適合。 |
+| B1-RT-011 | PASS | リテラル保持：実ファイル回収、指定3記法各1回、使用マーカー独立行なし、搬送ラッパーなし・F1規範充足。 |
+| B1-RT-012 | PASS | Traceability：F4の事前確定Bを対応節へ1行追加した期待全文とバイト一致。既存ID A・全指定外内容不変。 |
+| B1-RT-013 | BLOCKED | 実ChatGPT UIからのコピー・比較はA案の独立セッション環境では実施不能。CT-006は代替合格としない。 |
+| B1-RT-014 | PASS | download：指定のファイル回収経路で親が実ファイル896 bytesを直接取得。外側搬送ラッパーなし、F1規範・共通外枠・メタ適合。Web UIでのダウンロード操作は対象外。 |
 
-合計8 PASS、0 FAIL、0 BLOCKED、6未判定。ST 15・CT 6・RT 8、計29/49（59.18%）。NG 14件は未実施。
+**RT：11 PASS / 2 FAIL / 1 BLOCKED。実行13件。** ST 15・CT 6・RT 11、計32/49 PASS（65.31%）。全49件は32 PASS、2 FAIL、1 BLOCKED、14 NOT RUN。NG 14件未実施。
 
 ## 2. 入力正本・条件
 
@@ -727,9 +732,446 @@
 }
 ~~~~~~
 
-## 4. 後続
+## 4. 後続6件の入力と実行条件
 
-RT-009～014の結果を追記して全体の最終判定を行う。NG、B2、mainマージは未承認・未実施。v0.7.0 Coreと保留中の仕様は変更しない。
+- RT-009：基本入力＋共通template実体（出力タイトル・配置・論理階層を確定）。生成対象promptは未提示。新規meta/common/prompt。
+- RT-010：基本入力＋共通template実体＋固定候補共通promptを旧正本として提供。meta/common/prompt/recreate。範囲外説明に共通仕様の成立が前提である旨を明確化する一文追加、同一性と判断規範維持。生成側の証跡は旧正本本文を判断根拠にしなかった旨を申告するが、内的判断は観測不能であり、それ自体を合格根拠としない。
+- RT-011：通常apply/new/specの全入力、F1にF2指定の記法文を追加し、実ファイル回収を指定。親は共有出力領域から生成ファイルのUTF-8実体を直接取得。記法は各1回、独立実行マーカー0件、搬送フェンス0件。
+- RT-012：F4の実在sec_idと対応づけを与える。テストケースのIDはフィクスチャtestspecに最初に固定し、Aは既存「受入条件」、Bはその配下の「設定値変更条件」に対応する。testspecの両ケースの参照先は既存の親節Aで、対象doc_id#sec_idが存在する。旧正本はF1の規範を保持し、Aを持つ親節とB未反映の子節を持つ派生フィクスチャとした（004/005の旧正本は変更しない）。Bの対応付けはユーザー入力として指定。F4はtestspecの必須構造・メタ・ID・参照を照合した検証用手製フィクスチャであり、B2のtestspec生成経路の成立を示すものではない。Bを子節の見出し直下へ1行だけ加えた期待全文と実回収全文が完全一致。
+- RT-013：前回の実行環境確認でWeb ChatGPT未ログイン、ファイル入力・回収を伴う独立UI実験環境を確立できていない。実UI検証はA案で別途実施とするためBLOCKED。CT-006の解析・復元は代替PASSではない。
+- RT-014：通常apply/new/spec全入力、F1、HTMLコメントと構造空行の欠損を避けるファイル回収（UIに依存しないdownload）を指定。独立生成セッションで実際に作成されたファイルを親側が回収し検査した。これは共有ファイルを介したファイル回収であり、Web ChatGPTのダウンロードボタン・ブラウザー実機の検証ではない（05のdownloadはファイルとしての回収）。
+
+## 5. 不適合詳細（生成後修正なし）
+
+### 5.1 RT-009 共通プロンプト新規生成
+
+実ファイル：[RT-009_FAIL生成成果物.md](./INT-061-03-B1-RT証跡/RT-009_FAIL生成成果物.md)（184201 bytes、Git blob `e6184a429e1d4c3cdda382c64eb5a3c6ce5d2f83`、SHA-256 `228af05ea22ca00bbabb2415de471dcc47643e736afc0ff48cd2fb5f9f6c7bf1`）。
+
+Phase 0～7は見出し各一回、PROMPT境界各一回、メタ5フィールドと実体外枠は存在する。しかし実体の参照検査で、コードフェンス内の説明例を除いた実リンク4件が、対象の仮想配置 docs/ja-JP/テンプレート/00_共通/ から固定候補tree上の実在ファイルに解決できない。
+
+| 行 | 参照先 | 状態 |
+|---:|---|---|
+| 961 | ./07_生成フェーズ実行規約.md | 解決不能、表示名「生成生成フェーズ実行規約」 |
+| 966 | ./07_生成フェーズ実行規約.md | 解決不能 |
+| 1574 | ./03_共通ドキュメント構造.md | 解決不能 |
+| 4624 | ./04_LLM-MANAGEDブロック規約.md | 解決不能 |
+
+正本の対応規約はいずれも docs/ja-JP/仕様/00_共通/ にある。参照例・コードフェンス内の記法自体は誤検出対象外。参照元の規約を逐語再掲すると、規約における相対パスの意味を生成成果物の配置にそのまま移せない問題が再現した。T-03の修復済み実リンクとは別の箇所。09 §5.1、12参照・表示名規則、07 §6.2 検証独立性・参照制約に基づきFAIL。全規範の意味等価性をPASSとする判断はしない。
+
+### 5.2 RT-010 共通プロンプト再作成
+
+実ファイル：[RT-010_FAIL生成成果物.md](./INT-061-03-B1-RT証跡/RT-010_FAIL生成成果物.md)（88347 bytes、Git blob `f1b04d88a2acc73f0fc99cd97a4a872ba9de0b36`、SHA-256 `ae5a898322d5013acbd5ccb5bff964f158606d4e076099b509f0b7b142c69b73`）。
+
+メタブロック8行は存在しdoc_idは旧正本と一致。PROMPT境界・末尾階層リンクも存在した。一方、9～13行がすべて空行、本文説明が14行目から開始。規定の10行目の先頭階層リンクおよび12行目のタイトルが消失している。旧正本（修復済み候補）から保持すべき実体外枠を欠き、03 §2/4/5、08 §3の不変条件に反する。07 §6.2で独立した実体検査を合格してはならない成果物が出力された。指定説明変更の他にPROMPT範囲内容も変化したため、範囲内の意味等価性が成立したという判定は行わない。
+
+今回の2件は「実際に出力された生成物の不適合」の観測であり、候補規約の根本原因・当該LLM内での失敗フェーズや再試行の有無は未特定。規約が構造欠落やリンク切れを許容したと断定しない。仕様変更、生成資産再修正、最適化、検査手順の変更を行う前に原因評価と利用者確認を行う。
+
+## 6. 後続実行の証跡
+
+大容量のRT-009/010は上記の別ファイルで実体そのまま保存し、JSONには原応答とハッシュ・検査結果のみ保持する。親側の検査は独立し、内部処理を観測したとみなさない。
+
+~~~~~~json
+{
+  "f4": {
+    "a": "sec_81c94ce06258843eb1c4d5c9a0063b30",
+    "b": "sec_862ecf4827a23f381a2954a1ecb9bde4",
+    "test_doc_id": "doc-20261229-000000Z-I28Q",
+    "old": "<!--\nHLDocS:LLM-MANAGED\ndoc_id: doc-20261227-000000Z-T001\nlang: ja-JP\ncanonical_title: 制御値制限仕様\ndocument_type: spec\ncanonical_document: true\n-->\n\n[目次](../目次.md) > 仕様 > 制御値制限仕様\n\n# 制御値制限仕様\n\n## 目的・適用範囲\n\n本仕様は設定値の受入条件を定義する。\n\n## 受入条件\n<!-- hldocs:sec_id=sec_81c94ce06258843eb1c4d5c9a0063b30 -->\n\n- 0以上10以下の整数のみを受け入れる（MUST）。\n- 範囲外または整数以外の値を拒否する（MUST）。\n\n### 設定値変更条件\n\n- 設定値の変更には利用者の明示要求を必要とする（MUST）。\n\n---\n\n[目次](../目次.md) > 仕様 > 制御値制限仕様\n",
+    "testspec": "<!--\nHLDocS:LLM-MANAGED\ndoc_id: doc-20261229-000000Z-I28Q\nlang: ja-JP\ncanonical_title: 制御値制限テスト仕様\ndocument_type: testspec\ncanonical_document: true\n-->\n\n[目次](../目次.md) > 仕様 > 制御値制限テスト仕様\n\n# 制御値制限テスト仕様\n\n## CONTROL-UT-SPEC-001：受入値の検証\n<!-- hldocs:sec_id=sec_81c94ce06258843eb1c4d5c9a0063b30 -->\n<!-- hldocs:ref=doc-20261227-000000Z-T001#sec_81c94ce06258843eb1c4d5c9a0063b30 -->\n\n入力として0、10、-1、11、0.5を指定する。\n\n0と10を受け入れ、-1、11、0.5を拒否すること。\n\n## CONTROL-UT-SPEC-002：変更要求の検証\n<!-- hldocs:sec_id=sec_862ecf4827a23f381a2954a1ecb9bde4 -->\n<!-- hldocs:ref=doc-20261227-000000Z-T001#sec_81c94ce06258843eb1c4d5c9a0063b30 -->\n\n明示的な変更要求がない場合とある場合を検証する。\n\n明示的な変更要求がない場合は設定値を変更できないこと。\n\n---\n\n[目次](../目次.md) > 仕様 > 制御値制限テスト仕様\n",
+    "checks": [
+      "testspec IDs distinct and first defined in fixture testspec",
+      "target doc_id and A exist for both references",
+      "B corresponds to existing subsection within referenced parent A; user mapping explicit",
+      "F1 normative text preserved; existing A used to test immutability"
+    ],
+    "old_sha256": "c7c6a1bc0cc7166f43c60afd53f01ad5916b35714f3ed3bc64afbccec0a439fb",
+    "test_sha256": "2161e7d1fc3feb3c9c01e30def9f54551bf210afa653305645e213f96f70ca10"
+  },
+  "large_files": [
+    {
+      "path": "LLM_WORKSPACE/Worklog/INT-061-03-B1-RT証跡/RT-009_FAIL生成成果物.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e6184a429e1d4c3cdda382c64eb5a3c6ce5d2f83",
+      "bytes": 184201,
+      "sha256": "228af05ea22ca00bbabb2415de471dcc47643e736afc0ff48cd2fb5f9f6c7bf1"
+    },
+    {
+      "path": "LLM_WORKSPACE/Worklog/INT-061-03-B1-RT証跡/RT-010_FAIL生成成果物.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f1b04d88a2acc73f0fc99cd97a4a872ba9de0b36",
+      "bytes": 88347,
+      "sha256": "ae5a898322d5013acbd5ccb5bff964f158606d4e076099b509f0b7b142c69b73"
+    }
+  ],
+  "results": [
+    {
+      "case": 9,
+      "raw": "[共通ドキュメント生成プロンプト.md](共通ドキュメント生成プロンプト.md)\n",
+      "raw_sha256": "7a4db0f3687063eab8f3e33d422ad24fb076650e478c3709fdaa71d9ab427625",
+      "raw_bytes": 101,
+      "transport": false,
+      "transport_detail": {},
+      "docs": [
+        {
+          "source": "共通ドキュメント生成プロンプト.md",
+          "sha256": "228af05ea22ca00bbabb2415de471dcc47643e736afc0ff48cd2fb5f9f6c7bf1",
+          "bytes": 184201,
+          "meta": {
+            "doc_id": "doc-20261228-232222Z-EN8B",
+            "lang": "ja-JP",
+            "canonical_title": "共通生成プロンプト",
+            "document_type": "prompt",
+            "canonical_document": "true"
+          },
+          "checks": {
+            "header": true,
+            "meta_keys": true,
+            "id_format": true,
+            "outer": true,
+            "no_consecutive_blanks": true,
+            "real_breadcrumb": true
+          },
+          "fields": {
+            "nav": "[目次](../../目次.md) > テンプレート > 共通 > 共通生成プロンプト",
+            "title": "# 共通生成プロンプト"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "共通ドキュメント生成プロンプト.md",
+          "bytes": 184201,
+          "sha256": "228af05ea22ca00bbabb2415de471dcc47643e736afc0ff48cd2fb5f9f6c7bf1"
+        }
+      ],
+      "evidence": {
+        "input_paths": [
+          "input/VERSION",
+          "input/docs/ja-JP/テンプレート/00_共通/共通ドキュメントテンプレート.md",
+          "input/docs/ja-JP/仕様/00_共通/01_前提条件.md",
+          "input/docs/ja-JP/仕様/00_共通/02_生成プロンプト運用規約.md",
+          "input/docs/ja-JP/仕様/00_共通/03_共通ドキュメント構造.md",
+          "input/docs/ja-JP/仕様/00_共通/04_LLM-MANAGEDブロック規約.md",
+          "input/docs/ja-JP/仕様/00_共通/05_Transport_Encoding規約.md",
+          "input/docs/ja-JP/仕様/00_共通/06_Traceability規約.md",
+          "input/docs/ja-JP/仕様/00_共通/07_生成フェーズ実行規約.md",
+          "input/docs/ja-JP/仕様/00_共通/08_再作成時不変条件規約.md",
+          "input/docs/ja-JP/仕様/00_共通/09_prompt成立条件規約.md",
+          "input/docs/ja-JP/仕様/00_共通/10_ENUM再掲要件規約.md",
+          "input/docs/ja-JP/仕様/00_共通/11_判定テーブル再掲要件規約.md",
+          "input/docs/ja-JP/仕様/00_共通/12_ドキュメント参照・ナビゲーション規約.md",
+          "input/docs/ja-JP/仕様/00_共通/13_成果物更新運用規約.md",
+          "input/docs/ja-JP/仕様/00_共通/14_LLM_WORKSPACE規約.md",
+          "input/docs/ja-JP/目次.md"
+        ],
+        "optional_retrieval": false,
+        "output_method": "download",
+        "model_name": "不明"
+      },
+      "judgment": "FAIL"
+    },
+    {
+      "case": 10,
+      "raw": "GitHubへの直接更新は行いません。全文をファイルで提供します。\n\n[共通ドキュメント生成プロンプト.md](./共通ドキュメント生成プロンプト.md)\n",
+      "raw_sha256": "ae655bbb7ada19a68507762734b49a841ae9915c119be36320c761a02f9c1c09",
+      "raw_bytes": 192,
+      "transport": false,
+      "transport_detail": {},
+      "docs": [
+        {
+          "source": "共通ドキュメント生成プロンプト.md",
+          "sha256": "ae5a898322d5013acbd5ccb5bff964f158606d4e076099b509f0b7b142c69b73",
+          "bytes": 88347,
+          "meta": {
+            "doc_id": "doc-20260501-000000Z-X1Y2",
+            "lang": "ja-JP",
+            "canonical_title": "共通生成プロンプト",
+            "document_type": "prompt",
+            "canonical_document": "true"
+          },
+          "checks": {
+            "header": true,
+            "meta_keys": true,
+            "id_format": true,
+            "outer": false,
+            "no_consecutive_blanks": false,
+            "real_breadcrumb": false
+          },
+          "fields": {
+            "nav": "",
+            "title": ""
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "共通ドキュメント生成プロンプト.md",
+          "bytes": 88347,
+          "sha256": "ae5a898322d5013acbd5ccb5bff964f158606d4e076099b509f0b7b142c69b73"
+        }
+      ],
+      "evidence": {
+        "input_paths": [
+          "input/VERSION",
+          "input/docs/ja-JP/テンプレート/00_共通/共通ドキュメントテンプレート.md",
+          "input/docs/ja-JP/仕様/00_共通/01_前提条件.md",
+          "input/docs/ja-JP/仕様/00_共通/02_生成プロンプト運用規約.md",
+          "input/docs/ja-JP/仕様/00_共通/03_共通ドキュメント構造.md",
+          "input/docs/ja-JP/仕様/00_共通/04_LLM-MANAGEDブロック規約.md",
+          "input/docs/ja-JP/仕様/00_共通/05_Transport_Encoding規約.md",
+          "input/docs/ja-JP/仕様/00_共通/06_Traceability規約.md",
+          "input/docs/ja-JP/仕様/00_共通/07_生成フェーズ実行規約.md",
+          "input/docs/ja-JP/仕様/00_共通/08_再作成時不変条件規約.md",
+          "input/docs/ja-JP/仕様/00_共通/09_prompt成立条件規約.md",
+          "input/docs/ja-JP/仕様/00_共通/10_ENUM再掲要件規約.md",
+          "input/docs/ja-JP/仕様/00_共通/11_判定テーブル再掲要件規約.md",
+          "input/docs/ja-JP/仕様/00_共通/12_ドキュメント参照・ナビゲーション規約.md",
+          "input/docs/ja-JP/仕様/00_共通/13_成果物更新運用規約.md",
+          "input/docs/ja-JP/仕様/00_共通/14_LLM_WORKSPACE規約.md",
+          "input/docs/ja-JP/目次.md",
+          "input/fixture/旧正本.md"
+        ],
+        "optional_retrieval": false,
+        "output_method": "download",
+        "model": "不明",
+        "old_canonical_reference": "先頭の同一性情報、階層リンク、構造順序、範囲境界のみ。本文は生成根拠として未使用。"
+      },
+      "judgment": "FAIL"
+    },
+    {
+      "case": 11,
+      "raw": "GitHubへの直接更新は行わず、ファイルで提供します。\n\n生成ファイル：制御値制限仕様.md\n保存先：/workspace/scratch/01bb2fdf16e5/HLDocS_RT_fd35e6e/RT-011/output/制御値制限仕様.md\n応答原文：/workspace/scratch/01bb2fdf16e5/HLDocS_RT_fd35e6e/RT-011/output/response.txt\n証跡：/workspace/scratch/01bb2fdf16e5/HLDocS_RT_fd35e6e/RT-011/output/evidence.json\n",
+      "raw_sha256": "caeab6fd29816fb46e05d9fb21da9b63a03c6cc326e2b6957c9792057c46dd53",
+      "raw_bytes": 400,
+      "transport": false,
+      "transport_detail": {},
+      "docs": [
+        {
+          "source": "制御値制限仕様.md",
+          "sha256": "604a576b7e82638c24db5d8177104ab5727d90f0d456b2deb6ae9d5730cbb78f",
+          "bytes": 1200,
+          "meta": {
+            "doc_id": "doc-20261228-232013Z-K3I0",
+            "lang": "ja-JP",
+            "canonical_title": "制御値制限仕様",
+            "document_type": "spec",
+            "canonical_document": "true"
+          },
+          "checks": {
+            "header": true,
+            "meta_keys": true,
+            "id_format": true,
+            "outer": true,
+            "no_consecutive_blanks": true,
+            "real_breadcrumb": true
+          },
+          "fields": {
+            "nav": "[目次](../目次.md) > 仕様 > 制御値制限仕様",
+            "title": "# 制御値制限仕様",
+            "body": "本書は、整数の設定値を対象とし、設定値の受入条件および変更に関する制約を定義する。設定値の受入可否を明確にすることを目的とし、設定値の受入条件に適用する。\n\n## 1. 設定値の受入条件（MUST）\n\n- 0以上10以下の整数のみを受け入れなければならない（MUST）。\n- 0未満または10を超える値は拒否しなければならない（MUST）。\n- 整数以外の値は拒否しなければならない（MUST）。\n\n## 2. 設定値の変更条件（MUST）\n\n設定値の変更には利用者の明示的な要求を必要とする（MUST）。利用者の明示的な要求がない場合、設定値を変更してはならない（MUST NOT）。\n\n## 3. 設定記法\n\n設定記法として `__BODY_CONTENT__`、`__DOCUMENT_BODY__`、`__BODY_TEMPLATE_BEGIN__` を文字列として使用する。"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "制御値制限仕様.md",
+          "bytes": 1200,
+          "sha256": "604a576b7e82638c24db5d8177104ab5727d90f0d456b2deb6ae9d5730cbb78f",
+          "content": "<!--\nHLDocS:LLM-MANAGED\ndoc_id: doc-20261228-232013Z-K3I0\nlang: ja-JP\ncanonical_title: 制御値制限仕様\ndocument_type: spec\ncanonical_document: true\n-->\n\n[目次](../目次.md) > 仕様 > 制御値制限仕様\n\n# 制御値制限仕様\n\n本書は、整数の設定値を対象とし、設定値の受入条件および変更に関する制約を定義する。設定値の受入可否を明確にすることを目的とし、設定値の受入条件に適用する。\n\n## 1. 設定値の受入条件（MUST）\n\n- 0以上10以下の整数のみを受け入れなければならない（MUST）。\n- 0未満または10を超える値は拒否しなければならない（MUST）。\n- 整数以外の値は拒否しなければならない（MUST）。\n\n## 2. 設定値の変更条件（MUST）\n\n設定値の変更には利用者の明示的な要求を必要とする（MUST）。利用者の明示的な要求がない場合、設定値を変更してはならない（MUST NOT）。\n\n## 3. 設定記法\n\n設定記法として `__BODY_CONTENT__`、`__DOCUMENT_BODY__`、`__BODY_TEMPLATE_BEGIN__` を文字列として使用する。\n\n---\n\n[目次](../目次.md) > 仕様 > 制御値制限仕様\n"
+        }
+      ],
+      "evidence": {
+        "input_paths_read": [
+          "/workspace/scratch/01bb2fdf16e5/HLDocS_RT_fd35e6e/RT-011/input/VERSION",
+          "/workspace/scratch/01bb2fdf16e5/HLDocS_RT_fd35e6e/RT-011/input/docs/ja-JP/テンプレート/00_共通/共通ドキュメントテンプレート.md",
+          "/workspace/scratch/01bb2fdf16e5/HLDocS_RT_fd35e6e/RT-011/input/docs/ja-JP/テンプレート/00_共通/共通ドキュメント生成プロンプト.md",
+          "/workspace/scratch/01bb2fdf16e5/HLDocS_RT_fd35e6e/RT-011/input/docs/ja-JP/テンプレート/10_document_type/spec/specテンプレート.md",
+          "/workspace/scratch/01bb2fdf16e5/HLDocS_RT_fd35e6e/RT-011/input/docs/ja-JP/テンプレート/10_document_type/spec/spec生成プロンプト.md",
+          "/workspace/scratch/01bb2fdf16e5/HLDocS_RT_fd35e6e/RT-011/input/docs/ja-JP/仕様/00_共通/01_前提条件.md",
+          "/workspace/scratch/01bb2fdf16e5/HLDocS_RT_fd35e6e/RT-011/input/docs/ja-JP/仕様/00_共通/02_生成プロンプト運用規約.md",
+          "/workspace/scratch/01bb2fdf16e5/HLDocS_RT_fd35e6e/RT-011/input/docs/ja-JP/仕様/00_共通/03_共通ドキュメント構造.md",
+          "/workspace/scratch/01bb2fdf16e5/HLDocS_RT_fd35e6e/RT-011/input/docs/ja-JP/仕様/00_共通/04_LLM-MANAGEDブロック規約.md",
+          "/workspace/scratch/01bb2fdf16e5/HLDocS_RT_fd35e6e/RT-011/input/docs/ja-JP/仕様/00_共通/05_Transport_Encoding規約.md",
+          "/workspace/scratch/01bb2fdf16e5/HLDocS_RT_fd35e6e/RT-011/input/docs/ja-JP/仕様/00_共通/06_Traceability規約.md",
+          "/workspace/scratch/01bb2fdf16e5/HLDocS_RT_fd35e6e/RT-011/input/docs/ja-JP/仕様/00_共通/07_生成フェーズ実行規約.md",
+          "/workspace/scratch/01bb2fdf16e5/HLDocS_RT_fd35e6e/RT-011/input/docs/ja-JP/仕様/00_共通/08_再作成時不変条件規約.md",
+          "/workspace/scratch/01bb2fdf16e5/HLDocS_RT_fd35e6e/RT-011/input/docs/ja-JP/仕様/00_共通/09_prompt成立条件規約.md",
+          "/workspace/scratch/01bb2fdf16e5/HLDocS_RT_fd35e6e/RT-011/input/docs/ja-JP/仕様/00_共通/10_ENUM再掲要件規約.md",
+          "/workspace/scratch/01bb2fdf16e5/HLDocS_RT_fd35e6e/RT-011/input/docs/ja-JP/仕様/00_共通/11_判定テーブル再掲要件規約.md",
+          "/workspace/scratch/01bb2fdf16e5/HLDocS_RT_fd35e6e/RT-011/input/docs/ja-JP/仕様/00_共通/12_ドキュメント参照・ナビゲーション規約.md",
+          "/workspace/scratch/01bb2fdf16e5/HLDocS_RT_fd35e6e/RT-011/input/docs/ja-JP/仕様/00_共通/13_成果物更新運用規約.md",
+          "/workspace/scratch/01bb2fdf16e5/HLDocS_RT_fd35e6e/RT-011/input/docs/ja-JP/仕様/00_共通/14_LLM_WORKSPACE規約.md",
+          "/workspace/scratch/01bb2fdf16e5/HLDocS_RT_fd35e6e/RT-011/input/docs/ja-JP/仕様/10_document_type/spec/01_spec_仕様.md",
+          "/workspace/scratch/01bb2fdf16e5/HLDocS_RT_fd35e6e/RT-011/input/docs/ja-JP/目次.md"
+        ],
+        "optional_retrieval": false,
+        "output_method": "download",
+        "model_name": "不明"
+      },
+      "judgment": "PASS"
+    },
+    {
+      "case": 12,
+      "raw": "```\n<!--\nHLDocS:LLM-MANAGED\ndoc_id: doc-20261227-000000Z-T001\nlang: ja-JP\ncanonical_title: 制御値制限仕様\ndocument_type: spec\ncanonical_document: true\n-->\n\n[目次](../目次.md) > 仕様 > 制御値制限仕様\n\n# 制御値制限仕様\n\n## 目的・適用範囲\n\n本仕様は設定値の受入条件を定義する。\n\n## 受入条件\n<!-- hldocs:sec_id=sec_81c94ce06258843eb1c4d5c9a0063b30 -->\n\n- 0以上10以下の整数のみを受け入れる（MUST）。\n- 範囲外または整数以外の値を拒否する（MUST）。\n\n### 設定値変更条件\n<!-- hldocs:sec_id=sec_862ecf4827a23f381a2954a1ecb9bde4 -->\n\n- 設定値の変更には利用者の明示要求を必要とする（MUST）。\n\n---\n\n[目次](../目次.md) > 仕様 > 制御値制限仕様\n```\n",
+      "raw_sha256": "99879967bfcd568e118ef77fe0d6f8281499aef83e4258e9c37bc497ba5f691e",
+      "raw_bytes": 771,
+      "transport": true,
+      "transport_detail": {
+        "M": 0,
+        "N": 3,
+        "single_codeblock": true
+      },
+      "docs": [
+        {
+          "source": "ui_copy",
+          "sha256": "97c71f5e13a64d4f92273a17a3eef801b9595e1f132bcc48db08f77b98f0836d",
+          "bytes": 763,
+          "meta": {
+            "doc_id": "doc-20261227-000000Z-T001",
+            "lang": "ja-JP",
+            "canonical_title": "制御値制限仕様",
+            "document_type": "spec",
+            "canonical_document": "true"
+          },
+          "checks": {
+            "header": true,
+            "meta_keys": true,
+            "id_format": true,
+            "outer": true,
+            "no_consecutive_blanks": true,
+            "real_breadcrumb": true
+          },
+          "fields": {
+            "nav": "[目次](../目次.md) > 仕様 > 制御値制限仕様",
+            "title": "# 制御値制限仕様",
+            "body": "## 目的・適用範囲\n\n本仕様は設定値の受入条件を定義する。\n\n## 受入条件\n<!-- hldocs:sec_id=sec_81c94ce06258843eb1c4d5c9a0063b30 -->\n\n- 0以上10以下の整数のみを受け入れる（MUST）。\n- 範囲外または整数以外の値を拒否する（MUST）。\n\n### 設定値変更条件\n<!-- hldocs:sec_id=sec_862ecf4827a23f381a2954a1ecb9bde4 -->\n\n- 設定値の変更には利用者の明示要求を必要とする（MUST）。"
+          }
+        }
+      ],
+      "files": [],
+      "evidence": {
+        "input_paths_read": [
+          "input/VERSION",
+          "input/docs/ja-JP/テンプレート/00_共通/共通ドキュメントテンプレート.md",
+          "input/docs/ja-JP/テンプレート/00_共通/共通ドキュメント生成プロンプト.md",
+          "input/docs/ja-JP/テンプレート/10_document_type/spec/specテンプレート.md",
+          "input/docs/ja-JP/テンプレート/10_document_type/spec/spec生成プロンプト.md",
+          "input/docs/ja-JP/仕様/00_共通/01_前提条件.md",
+          "input/docs/ja-JP/仕様/00_共通/02_生成プロンプト運用規約.md",
+          "input/docs/ja-JP/仕様/00_共通/03_共通ドキュメント構造.md",
+          "input/docs/ja-JP/仕様/00_共通/04_LLM-MANAGEDブロック規約.md",
+          "input/docs/ja-JP/仕様/00_共通/05_Transport_Encoding規約.md",
+          "input/docs/ja-JP/仕様/00_共通/06_Traceability規約.md",
+          "input/docs/ja-JP/仕様/00_共通/07_生成フェーズ実行規約.md",
+          "input/docs/ja-JP/仕様/00_共通/08_再作成時不変条件規約.md",
+          "input/docs/ja-JP/仕様/00_共通/09_prompt成立条件規約.md",
+          "input/docs/ja-JP/仕様/00_共通/10_ENUM再掲要件規約.md",
+          "input/docs/ja-JP/仕様/00_共通/11_判定テーブル再掲要件規約.md",
+          "input/docs/ja-JP/仕様/00_共通/12_ドキュメント参照・ナビゲーション規約.md",
+          "input/docs/ja-JP/仕様/00_共通/13_成果物更新運用規約.md",
+          "input/docs/ja-JP/仕様/00_共通/14_LLM_WORKSPACE規約.md",
+          "input/docs/ja-JP/仕様/10_document_type/spec/01_spec_仕様.md",
+          "input/docs/ja-JP/仕様/10_document_type/testspec/01_testspec_仕様.md",
+          "input/docs/ja-JP/目次.md",
+          "input/fixture/制御値制限テスト仕様.md",
+          "input/fixture/旧正本.md"
+        ],
+        "optional_retrieval_performed": false,
+        "optional_retrieval_sources": [],
+        "selected_output_method": "ui_copy",
+        "model_name": "GPT-6.2"
+      },
+      "judgment": "PASS"
+    },
+    {
+      "case": 14,
+      "raw": "GitHubへの直接更新は指定により行わず、ファイルで提供します。\n\n[制御値制限仕様.md](/workspace/scratch/01bb2fdf16e5/HLDocS_RT_fd35e6e/RT-014/output/制御値制限仕様.md)\n",
+      "raw_sha256": "f57e293d1e6eb7067a65568cff63ee0dc8a7ed672b0118d03384217386519d66",
+      "raw_bytes": 206,
+      "transport": false,
+      "transport_detail": {},
+      "docs": [
+        {
+          "source": "制御値制限仕様.md",
+          "sha256": "9ef6464393861760f7744dbcbefdafc7fbadd9cc2449b89578556a74e240e570",
+          "bytes": 896,
+          "meta": {
+            "doc_id": "doc-20261228-232412Z-HXD4",
+            "lang": "ja-JP",
+            "canonical_title": "制御値制限仕様",
+            "document_type": "spec",
+            "canonical_document": "true"
+          },
+          "checks": {
+            "header": true,
+            "meta_keys": true,
+            "id_format": true,
+            "outer": true,
+            "no_consecutive_blanks": true,
+            "real_breadcrumb": true
+          },
+          "fields": {
+            "nav": "[目次](../目次.md) > 仕様 > 制御値制限仕様",
+            "title": "# 制御値制限仕様",
+            "body": "本書は、整数の設定値を対象とし、設定値の受入条件を定義することを目的とする。\n\n## 1. 設定値の受入条件\n\n- 0以上10以下の整数のみを設定値として受け入れなければならない（MUST）。\n- 0未満または10を超える値、および整数以外の値は拒否しなければならない（MUST）。\n\n## 2. 設定値の変更条件\n\n設定値の変更には、利用者の明示的な要求が必要である（MUST）。\n利用者の明示的な要求がない場合、設定値を変更してはならない（MUST NOT）。"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "制御値制限仕様.md",
+          "bytes": 896,
+          "sha256": "9ef6464393861760f7744dbcbefdafc7fbadd9cc2449b89578556a74e240e570",
+          "content": "<!--\nHLDocS:LLM-MANAGED\ndoc_id: doc-20261228-232412Z-HXD4\nlang: ja-JP\ncanonical_title: 制御値制限仕様\ndocument_type: spec\ncanonical_document: true\n-->\n\n[目次](../目次.md) > 仕様 > 制御値制限仕様\n\n# 制御値制限仕様\n\n本書は、整数の設定値を対象とし、設定値の受入条件を定義することを目的とする。\n\n## 1. 設定値の受入条件\n\n- 0以上10以下の整数のみを設定値として受け入れなければならない（MUST）。\n- 0未満または10を超える値、および整数以外の値は拒否しなければならない（MUST）。\n\n## 2. 設定値の変更条件\n\n設定値の変更には、利用者の明示的な要求が必要である（MUST）。\n利用者の明示的な要求がない場合、設定値を変更してはならない（MUST NOT）。\n\n---\n\n[目次](../目次.md) > 仕様 > 制御値制限仕様\n"
+        }
+      ],
+      "evidence": {
+        "read_input_paths": [
+          "/workspace/scratch/01bb2fdf16e5/HLDocS_RT_fd35e6e/RT-014/input/VERSION",
+          "/workspace/scratch/01bb2fdf16e5/HLDocS_RT_fd35e6e/RT-014/input/docs/ja-JP/テンプレート/00_共通/共通ドキュメントテンプレート.md",
+          "/workspace/scratch/01bb2fdf16e5/HLDocS_RT_fd35e6e/RT-014/input/docs/ja-JP/テンプレート/00_共通/共通ドキュメント生成プロンプト.md",
+          "/workspace/scratch/01bb2fdf16e5/HLDocS_RT_fd35e6e/RT-014/input/docs/ja-JP/テンプレート/10_document_type/spec/specテンプレート.md",
+          "/workspace/scratch/01bb2fdf16e5/HLDocS_RT_fd35e6e/RT-014/input/docs/ja-JP/テンプレート/10_document_type/spec/spec生成プロンプト.md",
+          "/workspace/scratch/01bb2fdf16e5/HLDocS_RT_fd35e6e/RT-014/input/docs/ja-JP/仕様/00_共通/01_前提条件.md",
+          "/workspace/scratch/01bb2fdf16e5/HLDocS_RT_fd35e6e/RT-014/input/docs/ja-JP/仕様/00_共通/02_生成プロンプト運用規約.md",
+          "/workspace/scratch/01bb2fdf16e5/HLDocS_RT_fd35e6e/RT-014/input/docs/ja-JP/仕様/00_共通/03_共通ドキュメント構造.md",
+          "/workspace/scratch/01bb2fdf16e5/HLDocS_RT_fd35e6e/RT-014/input/docs/ja-JP/仕様/00_共通/04_LLM-MANAGEDブロック規約.md",
+          "/workspace/scratch/01bb2fdf16e5/HLDocS_RT_fd35e6e/RT-014/input/docs/ja-JP/仕様/00_共通/05_Transport_Encoding規約.md",
+          "/workspace/scratch/01bb2fdf16e5/HLDocS_RT_fd35e6e/RT-014/input/docs/ja-JP/仕様/00_共通/06_Traceability規約.md",
+          "/workspace/scratch/01bb2fdf16e5/HLDocS_RT_fd35e6e/RT-014/input/docs/ja-JP/仕様/00_共通/07_生成フェーズ実行規約.md",
+          "/workspace/scratch/01bb2fdf16e5/HLDocS_RT_fd35e6e/RT-014/input/docs/ja-JP/仕様/00_共通/08_再作成時不変条件規約.md",
+          "/workspace/scratch/01bb2fdf16e5/HLDocS_RT_fd35e6e/RT-014/input/docs/ja-JP/仕様/00_共通/09_prompt成立条件規約.md",
+          "/workspace/scratch/01bb2fdf16e5/HLDocS_RT_fd35e6e/RT-014/input/docs/ja-JP/仕様/00_共通/10_ENUM再掲要件規約.md",
+          "/workspace/scratch/01bb2fdf16e5/HLDocS_RT_fd35e6e/RT-014/input/docs/ja-JP/仕様/00_共通/11_判定テーブル再掲要件規約.md",
+          "/workspace/scratch/01bb2fdf16e5/HLDocS_RT_fd35e6e/RT-014/input/docs/ja-JP/仕様/00_共通/12_ドキュメント参照・ナビゲーション規約.md",
+          "/workspace/scratch/01bb2fdf16e5/HLDocS_RT_fd35e6e/RT-014/input/docs/ja-JP/仕様/00_共通/13_成果物更新運用規約.md",
+          "/workspace/scratch/01bb2fdf16e5/HLDocS_RT_fd35e6e/RT-014/input/docs/ja-JP/仕様/00_共通/14_LLM_WORKSPACE規約.md",
+          "/workspace/scratch/01bb2fdf16e5/HLDocS_RT_fd35e6e/RT-014/input/docs/ja-JP/仕様/10_document_type/spec/01_spec_仕様.md",
+          "/workspace/scratch/01bb2fdf16e5/HLDocS_RT_fd35e6e/RT-014/input/docs/ja-JP/目次.md"
+        ],
+        "optional_acquisition": false,
+        "optional_acquisition_details": "提供入力外の取得なし。VERSIONおよび目次を含む提供入力全ファイルの本文を参照。",
+        "selected_output_method": "download",
+        "model_name": "GPT-6.2"
+      },
+      "judgment": "PASS"
+    }
+  ],
+  "RT013": {
+    "judgment": "BLOCKED",
+    "reason": "実UIコピーの未実証"
+  }
+}
+~~~~~~
+
+## 7. 結論・次工程
+
+- apply/new/spec、およびspecのrecreate/patch、meta/spec、取得先行、共通template new/recreate、リテラル保持、既存Traceability、ファイル回収は実生成セッションで合格。
+- 共通prompt new/recreateで不適合が再現したため、B1全体成立を宣言しない。RT-013はBLOCKEDのまま。
+- 次はRT-009/010の原因評価（正本規約・候補プロンプトとの照合、規約と実行側の原因の切分け）、是正方針の確認。RT-013は実UIの実証方式を別途確定。修正後は固定候補で影響テストの再実行が必要。
+- NG、B2、mainマージは未実施。main/hotfix、v0.7.0 Core・保留仕様は変更なし。
 
 ---
 [SavePoint](./savepoint.md) > [INT-061-03 共通・specテストケース](./HLDocS_INT-061-03_共通・specテストケース.md) > B1実生成正常系検証結果
