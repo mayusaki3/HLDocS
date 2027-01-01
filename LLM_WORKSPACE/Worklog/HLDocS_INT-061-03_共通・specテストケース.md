@@ -129,15 +129,15 @@ B1ではNG-007（B2適合候補が前提）を延期して記録する。その�
 |---|---:|---:|---:|---:|---:|---:|
 | ST | 15 | 15 | 15 | 0 | 0 | 0 |
 | CT | 6 | 6 | 6 | 0 | 0 | 0 |
-| RT | 14 | 0 | 0 | 0 | 0 | 14 |
+| RT | 14 | 8 | 1 | 0 | 7 | 6 |
 | NG | 14 | 0 | 0 | 0 | 0 | 14 |
-| 合計 | 49 | 21 | 21 | 0 | 0 | 28 |
+| 合計 | 49 | 29 | 22 | 0 | 7 | 20 |
 
 旧候補固定SHA：`4b639912856bf72919d2457e6f8e21f33c96c11c`（T-01＋B1＋T-02反映済）：[初回静的適合性検証結果](./HLDocS_INT-061-03_B1静的適合性検証結果.md) 13 PASS / 2 FAIL（ST-010、ST-014）。
 
 直前候補固定SHA：`fd35e6e8601f0ff975a268aa00e088e76272f662`（T-03/T-04反映、10文書）：[静的結果](./HLDocS_INT-061-03_B1静的適合性再検証結果.md) ST 15 PASS、[CT結果](./HLDocS_INT-061-03_B1契約フィクスチャ検証結果.md) CT 6 PASS、[RT結果](./HLDocS_INT-061-03_B1実生成正常系検証結果.md) RT 11 PASS / 2 FAIL（RT-009/010） / 1 BLOCKED（RT-013）。全32 PASS、2 FAIL、1 BLOCKED、14 NOT RUNを旧候補履歴として保持し、新候補へ継承しない。
 
-最新候補固定SHA：`b274e2fbc9d169aca3de88108fcc60ed5c3ff46f`（T-05/T-06反映、基準との差分11文書、直前候補との差分5文書）。[静的適合性再検証結果（T-05/T-06）](./HLDocS_INT-061-03_B1静的適合性再検証結果_T05-T06.md) ST 15 PASS / 0 FAIL / 0 BLOCKED。[契約フィクスチャ再検証結果（T-05/T-06）](./HLDocS_INT-061-03_B1契約フィクスチャ再検証結果_T05-T06.md) CT 6 PASS / 0 FAIL / 0 BLOCKED（追加F5含む）。RT/NG計28 NOT RUN、21/49 PASS。B1全体未合格。次工程は同候補のRT-001～014、利用者確認待ち。RT-013実UI検証方式は別途確定、NG-007はB2候補前提、NG-013/014観測不能時BLOCKED。残り5種（index/testspec/note/minutes/usage）は別工程。
+最新候補固定SHA：`b274e2fbc9d169aca3de88108fcc60ed5c3ff46f`（T-05/T-06反映、基準との差分11文書、直前候補との差分5文書）。[静的適合性再検証結果（T-05/T-06）](./HLDocS_INT-061-03_B1静的適合性再検証結果_T05-T06.md) ST 15 PASS / 0 FAIL / 0 BLOCKED。[契約フィクスチャ再検証結果（T-05/T-06）](./HLDocS_INT-061-03_B1契約フィクスチャ再検証結果_T05-T06.md) CT 6 PASS / 0 FAIL / 0 BLOCKED（追加F5含む）。[実生成正常系再検証中間結果（T-05/T-06）](./HLDocS_INT-061-03_B1実生成正常系再検証中間結果_T05-T06.md) RT 1 PASS / 7 BLOCKED / 6 NOT RUN。NG14 NOT RUN、22/49 PASS。B1全体未合格。独立再実行・証跡保存を継続する。RT-013実UI検証方式は別途確定、NG-007はB2候補前提、NG-013/014観測不能時BLOCKED。残り5種（index/testspec/note/minutes/usage）は別工程。
 
 ## 9. 情報元
 
