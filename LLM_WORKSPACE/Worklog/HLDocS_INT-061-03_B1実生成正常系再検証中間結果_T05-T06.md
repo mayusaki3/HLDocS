@@ -113,6 +113,32 @@ ST15 PASS、CT6 PASS、RT1 PASS / 7 BLOCKED / 6 NOT RUN、NG14 NOT RUN。計22/4
 最新判定：RT 4 PASS / 4 BLOCKED / 6 NOT RUN、ST15・CT6と計25/49 PASS（51.02%）、FAIL 0、BLOCKED 4、NOT RUN 20。次工程はRT-004（apply/recreate/spec）。§2〜6は先行判定履歴として保持する。
 
 
+
+## 8. RT-004 独立再実行（2027-01-02 JST）
+
+開始develop `6054598fd629418f4d93dedca71cc0c53e2940fd`、固定候補 `b274e2fbc9d169aca3de88108fcc60ed5c3ff46f`。F0・VERSION・目次21文書を固定候補から取得し、全件Git blob SHA一致。F1旧正本は[前回の実生成正常系検証結果](./HLDocS_INT-061-03_B1実生成正常系検証結果.md) の固定fixture_old（旧候補の結果記録）から原文を復元し、入力定義・外枠・doc_id・3規範を親側で照合した。旧候補の生成物・判定は独立セッションへ渡さず、固定候補と検証用旧正本だけを提示。旧正本のGit blob SHA `5b1f44e7d1bac3b86964efc28f9b9db61d475111`。固定21文書と旧正本のSHAは実行後も全件一致。
+
+apply/recreate/spec、F1、ui_copy、上限のみ10から12へ変更し他内容維持、全文再作成を要求。生成実体と旧正本から「10以下」を「12以下」に1回置換した期待全文がバイト単位で完全一致した。実差分は次の1行のみ。
+
+```diff
+- 0以上10以下の整数のみを受け入れる（MUST）。
++ 0以上12以下の整数のみを受け入れる（MUST）。
+```
+
+doc_id `doc-20261227-000000Z-T001`、管理値全5キー、canonical_title、document_type、先頭末尾階層リンク、H1、章順序、目的・範囲、残り2規範、その他すべてのバイトを保持。生成後の本文は未変更部分を含む全文であり、未実体化トークンなし。M=0/N=3、pandoc CommonMarkで単一CodeBlock、外側フェンス除去した応答と回収実体がバイト一致。実UIコピーは未実施（RT-013）。
+
+正式判定 **PASS**。先行試行の利用制限によるBLOCKEDを解消。新しい候補に対する独立生成の結果であり、旧判定の継承ではない。
+
+| 証跡 | Git blob SHA | SHA-256 |
+|---|---|---|
+| [output/evidence.json](./evidence/INT-061-03-B1-RT-T05-T06/RT-004/output/evidence.json) | `3575b784e3ba425b97fb905127f09026bd74d5d9` | `fcfb310c5078a573473d12ec508880a940067ff7d64ce9dde937ab68c7c072aa` |
+| [output/response.txt](./evidence/INT-061-03-B1-RT-T05-T06/RT-004/output/response.txt) | `9fe21c9d00c8b3035cc24f899108fb16339411cc` | `36c46cc3088bca6d54188df428b21a0810feddf1669ca741f7b7835037d9c92c` |
+| [output/制御値制限仕様.md](./evidence/INT-061-03-B1-RT-T05-T06/RT-004/output/制御値制限仕様.md) | `ede2e16db4638253a689a97f42fb5ffbc40afcdf` | `26f626d4afc1275d9aa362640c34459ea78b6b053df249fc8e3fa7c2a71afa28` |
+| [input/fixture/旧正本.md](./evidence/INT-061-03-B1-RT-T05-T06/RT-004/input/fixture/旧正本.md) | `5b1f44e7d1bac3b86964efc28f9b9db61d475111` | `9ebeaa5efafc281774fd9669e9373ab6f7a0dbfdb30a68979825df2d2c547197` |
+
+最新判定：RT 5 PASS / 3 BLOCKED / 6 NOT RUN、ST15・CT6と計26/49 PASS（53.06%）、FAIL 0、BLOCKED 3、NOT RUN 20。次工程はRT-005（apply/patch/spec）。§2〜7は先行判定履歴として保持する。
+
+
 ---
 
 [SavePoint](./savepoint.md) > [INT-061-03 共通・specテストケース](./HLDocS_INT-061-03_共通・specテストケース.md) > B1実生成正常系再検証中間結果（T-05/T-06）
