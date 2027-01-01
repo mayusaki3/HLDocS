@@ -47,6 +47,22 @@ RT-010 recreateは同一doc_id、先頭末尾階層、H1、PROMPTマーカー、
 
 ST15 PASS、CT6 PASS、RT1 PASS / 7 BLOCKED / 6 NOT RUN、NG14 NOT RUN。計22/49 PASS、FAIL 0、BLOCKED 7、NOT RUN 20。B1全体未合格。次はRT-001/002/003〜008/010対応new/011/012/014の独立再実行・検査。RT-013は別途実UI。NG-007はB2前提。候補修正・mainマージ・B2・0.7.0 Core/再構成正本変更は未実施。Core再監査も実施していない。
 
+
+## 5. RT-001 独立再実行（2027-01-01）
+
+中間保存commit `1fc9b300faeefdf42902b21438130df0a22183cd` を起点に独立セッションで再実行した。固定候補から取得したF0・VERSION・目次の21ファイル全件のGit blob SHAを照合し、生成側へケース限定入力を提供した。apply/new/spec、F1、ui_copy、検証用配置 docs/ja-JP/仕様/制御値制限仕様.md。新doc_id `doc-20270101-065048Z-FPEC`。
+
+生成実体を親側で独立評価：目的・適用範囲・整数0〜10のみ受入・範囲外/整数以外拒否・設定値変更の明示要求を確認。管理ブロック8行・5キー、doc_id形式、ja-JP、spec、canonical_document true、先頭末尾階層リンクとH1、空行・末尾区切り、未実体化トークンなし。M=0、N=3、pandoc CommonMark構文解析で単一CodeBlock。外側フェンス除去時に出力実体とバイト一致した。実UIコピーは未実証（RT-013とは分離）。正式判定 **PASS**。前回の証跡欠損でBLOCKEDとした判定を、今回の独立生成及び保存済み証跡に基づき解消した。
+
+| 証跡 | Git blob SHA | SHA-256 |
+|---|---|---|
+| [evidence.json](./evidence/INT-061-03-B1-RT-T05-T06/RT-001/evidence.json) | `796f08610df8584c09132b591d8091f76e3eb80f` | `1763f3ec50e0884491daf41667b5675ee9b8a2bf8eb9bfed4f471468678dbe4c` |
+| [response.txt](./evidence/INT-061-03-B1-RT-T05-T06/RT-001/response.txt) | `69e9639a692bc1c19db06a9125136606377e25b6` | `0fb1c8dca015bd3aa4fa8a805c297107187ab1d1b32c8245d61c6814ccfc8f7f` |
+| [制御値制限仕様.md](./evidence/INT-061-03-B1-RT-T05-T06/RT-001/制御値制限仕様.md) | `aa892e806a44154bf7a925995b89a5eeb0907dd0` | `b9e50391bef47637f088671ceffad8145944e856206c7a3772b79ed7246bbbf1` |
+
+再実行後の最新判定：RT 2 PASS / 6 BLOCKED / 6 NOT RUN、ST15・CT6と計23/49 PASS（46.94%）、FAIL 0、BLOCKED 6、NOT RUN 20。次はRT-002の独立再実行。上記§2〜4は先行保存時の観測履歴として保持する。
+
+
 ---
 
 [SavePoint](./savepoint.md) > [INT-061-03 共通・specテストケース](./HLDocS_INT-061-03_共通・specテストケース.md) > B1実生成正常系再検証中間結果（T-05/T-06）

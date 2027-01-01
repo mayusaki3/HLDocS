@@ -225,3 +225,5 @@ LLM_WORKSPACE差分案の確認後、関連仕様の整合差分を作成する�
 - 固定候補 `b274e2fbc9d169aca3de88108fcc60ed5c3ff46f`。main・develop・hotfix HEADを再照合。前回独立実行の作業領域消失を確認。Git blobからRT-009A/BとRT-010 recreateの原文を回収し無変更で保存。RT-001/002の前回適合観測は原文回収不能につきBLOCKED、RT-010の対応newも回収不能で意味等価性の正式判定保留（BLOCKED）。RT-003〜005は利用制限で結果なし、RT-013は実UI未提供でBLOCKED。RT-006〜008/011/012/014はNOT RUN。
 - [実生成正常系再検証中間結果](./HLDocS_INT-061-03_B1実生成正常系再検証中間結果_T05-T06.md)：RT-009両変種PASS。ST15、CT6と計22/49 PASS（44.90%）、7 BLOCKED、20 NOT RUN。回収実体3件を証跡として保存。候補・main・v0.7.0 Core・再構成正本および中断作業未変更、Core再監査なし。
 - 次工程：未確定RTを独立再実行し、ケースごとに原応答・実体・判定根拠をGitHubへ保存。実UI試験は別途。NG、B2、mainマージ保留。
+
+- RT-001独立再実行完了：中間保存commit `1fc9b300faeefdf42902b21438130df0a22183cd`、固定F0等21文書のblob SHA全一致。実生成原応答・実体・観測記録を保存し、親側で内容3規範・目的範囲・外枠・管理値・doc_id形式・単一CodeBlock（M=0/N=3）・回収原文バイト一致を確認。RT-001 PASSへ更新。RT2 PASS/6 BLOCKED/6 NOT RUN、全23/49 PASS（46.94%）。次工程RT-002独立再実行。詳細は[中間結果 §5](./HLDocS_INT-061-03_B1実生成正常系再検証中間結果_T05-T06.md#5-rt-001-独立再実行2027-01-01)。main・候補・Core未変更。
