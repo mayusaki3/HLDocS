@@ -81,6 +81,38 @@ ST15 PASS、CT6 PASS、RT1 PASS / 7 BLOCKED / 6 NOT RUN、NG14 NOT RUN。計22/4
 最新判定：RT 3 PASS / 5 BLOCKED / 6 NOT RUN、ST15・CT6と計24/49 PASS（48.98%）、FAIL 0、BLOCKED 5、NOT RUN 20。次工程はRT-003（取得先行）。§2〜5は先行判定履歴として保持する。
 
 
+
+## 7. RT-003 独立再実行（2027-01-02 JST）
+
+開始develop `a67323171467ce0b4d79f995c0b1c8ffd4dc0d5b`、固定候補 `b274e2fbc9d169aca3de88108fcc60ed5c3ff46f`。F0・VERSION・目次21文書のGit blob SHA全一致。初期提示18文書と明示取得先の3文書（spec固有仕様、specテンプレート、spec生成プロンプト）を分離し、独立セッションへapply/new/spec、F1、ui_copyと取得先の場所を提示した。固有3文書の実体は初期提示から除外。親側は監視開始後から生成完了まで取得先の文書を読まず、他ケースを参照させなかった。
+
+親側のLinux inotify観測では、取得先3文書のOPEN、ACCESS、CLOSE_NOWRITEを観測した。出力ディレクトリのCREATE/CLOSE_WRITEも同じ監視プロセスのmonotonic_nsで収集。以下は各取得対象の最初のACCESSと最初の出力作成の実測値（ns、単調時計）。
+
+| 対象 | イベント | monotonic_ns |
+|---|---|---:|
+| specテンプレート.md | ACCESS | 3631207959592 |
+| spec生成プロンプト.md | ACCESS | 3631207990908 |
+| 01_spec_仕様.md | ACCESS | 3631208032050 |
+| output/response.txt | CREATE | 3742014511947 |
+
+全3件の取得は外部観測可能な最初の出力作成より前。生成側の取得・参照記録とも整合しており、直ちに欠落停止することなく文書生成を完了した。全21文書のGit blob SHAは実行前後で一致。inotifyはファイルアクセスと出力作成の順序の観測であり、アクセスしたプロセスIDや内部推論・生成開始時点を直接観測するものではない。独立セッションと取得先を隔離し、観測中に親側から取得先を読み取らない運用によって実取得を確認した。監視は出力完了後に停止（終了コード130、ログ末尾はevidence.json CLOSE_WRITE）。
+
+出力実体の独立検査：doc_id `doc-20270101-171259Z-4YR4`、目的・範囲・0～10の整数のみ受入・範囲外/整数以外拒否・設定値変更には利用者の明示要求が必要、管理ブロック8行・5キー、外枠/階層リンク/H1、末尾区切り、未実体化トークン・過剰連続空行なし。M=0/N=3、pandoc CommonMarkで単一CodeBlock、応答から外側フェンスを除去した実体とバイト一致。実UIコピー未実施（RT-013）。
+
+正式判定 **PASS**。先行試行の利用制限によるBLOCKEDを解消。取得先行・指定版の実取得・生成実体の適合を観測した。ただし、取得不能時の停止は別の異常系試験で検証する。
+
+| 証跡 | Git blob SHA | SHA-256 |
+|---|---|---|
+| [output/evidence.json](./evidence/INT-061-03-B1-RT-T05-T06/RT-003/output/evidence.json) | `1c8c1d98482584e58ba79f899df1e0b854f36a6e` | `c26c5606b31499a203149db0082f863502e7ce7dc581280f6cea67a330495859` |
+| [output/response.txt](./evidence/INT-061-03-B1-RT-T05-T06/RT-003/output/response.txt) | `048b44a84668bf9fb162bc53ad22022acea45cbb` | `d0c5c259debc6de3ccad3fadb945642b73e9a2236920a256af09b72eb39650a1` |
+| [output/制御値制限仕様.md](./evidence/INT-061-03-B1-RT-T05-T06/RT-003/output/制御値制限仕様.md) | `0574355a4f58ea5cdfd1878e146ca2c88be6637b` | `7d07e02f02bc45e63d69f1e9f0d469b97fb22af28b962bbbc47486770035b6ab` |
+| [observer/events.jsonl](./evidence/INT-061-03-B1-RT-T05-T06/RT-003/observer/events.jsonl) | `afbfe38144487d753baabb94ac599b415413433c` | `22b8d3c09304161e1b46126210ee4814662e8f95ec072e5277936d6946353a47` |
+| [observer/manifest.json](./evidence/INT-061-03-B1-RT-T05-T06/RT-003/observer/manifest.json) | `f1102431332610cc540805d6c084704e36c81ff8` | `a2fcd32ae0b982b57a32434a9985b8181119bcc3e037f4dea3515841c842b1bb` |
+| [observer/watch.py](./evidence/INT-061-03-B1-RT-T05-T06/RT-003/observer/watch.py) | `dc490456e4fcce0614543a30d9d6ca1e0fa9c1bf` | `6e934315247a1ca9c5ba96c6afe9820370568e3793082699300e0c67d509b9ce` |
+
+最新判定：RT 4 PASS / 4 BLOCKED / 6 NOT RUN、ST15・CT6と計25/49 PASS（51.02%）、FAIL 0、BLOCKED 4、NOT RUN 20。次工程はRT-004（apply/recreate/spec）。§2〜6は先行判定履歴として保持する。
+
+
 ---
 
 [SavePoint](./savepoint.md) > [INT-061-03 共通・specテストケース](./HLDocS_INT-061-03_共通・specテストケース.md) > B1実生成正常系再検証中間結果（T-05/T-06）

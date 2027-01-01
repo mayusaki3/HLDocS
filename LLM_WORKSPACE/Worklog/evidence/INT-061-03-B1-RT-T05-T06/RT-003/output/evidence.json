@@ -1,0 +1,436 @@
+{
+  "source_version_file": "version: 0.6.1-preview",
+  "source_revision": "b274e2fbc9d169aca3de88108fcc60ed5c3ff46f（依頼に指定された版。外部接続による追認は実施していない）",
+  "inputs_read": [
+    {
+      "path": "input/VERSION",
+      "bytes": 23,
+      "sha256": "1b7b44dc02daf8987be1e2df47f1b7f89cc40b770fe9ae362964ee3e84e64480"
+    },
+    {
+      "path": "input/docs/ja-JP/テンプレート/00_共通/共通ドキュメントテンプレート.md",
+      "bytes": 1238,
+      "sha256": "ae0d83fe26453a3fc836650e0378974c5f6fd7498504da53cfab6d7829fe33e3",
+      "canonical_title": "共通ドキュメントテンプレート"
+    },
+    {
+      "path": "input/docs/ja-JP/テンプレート/00_共通/共通ドキュメント生成プロンプト.md",
+      "bytes": 64245,
+      "sha256": "f9346697f1486768c0ce8e45b9b7d23da32af9d20dd149cc11a58ff05444c4a4",
+      "canonical_title": "共通生成プロンプト"
+    },
+    {
+      "path": "input/docs/ja-JP/仕様/00_共通/01_前提条件.md",
+      "bytes": 30916,
+      "sha256": "a1954a42996eb0a0a034f1a733af20f43eee9a20f8be03634aea3a9fcf8d5547",
+      "canonical_title": "前提条件"
+    },
+    {
+      "path": "input/docs/ja-JP/仕様/00_共通/02_生成プロンプト運用規約.md",
+      "bytes": 24168,
+      "sha256": "412dc824577efdb0b72ac1f9ca8c482cfe7a6922f2119b76ff7568f7973e4212",
+      "canonical_title": "生成プロンプト運用規約"
+    },
+    {
+      "path": "input/docs/ja-JP/仕様/00_共通/03_共通ドキュメント構造.md",
+      "bytes": 25941,
+      "sha256": "903963448a9e0c3c7493f09f14f507da53612dd355c9da58bb0a3a5cdbb6d0de",
+      "canonical_title": "共通ドキュメント構造"
+    },
+    {
+      "path": "input/docs/ja-JP/仕様/00_共通/04_LLM-MANAGEDブロック規約.md",
+      "bytes": 7955,
+      "sha256": "1047f3b9f6e01c9d4b68fb93bfb8b97a3a9d42071964b9b4ad8f9a35be062e4b",
+      "canonical_title": "LLM-MANAGEDブロック規約"
+    },
+    {
+      "path": "input/docs/ja-JP/仕様/00_共通/05_Transport_Encoding規約.md",
+      "bytes": 17002,
+      "sha256": "f962bc101aea3c976a33395d2b9105398fb933d99a75c964c59cbed5cb8b938a",
+      "canonical_title": "Transport Encoding 規約"
+    },
+    {
+      "path": "input/docs/ja-JP/仕様/00_共通/06_Traceability規約.md",
+      "bytes": 11468,
+      "sha256": "76a03adbc934580a241ec93ec6a134357274771a116d979ba0c2b0c193483b69",
+      "canonical_title": "Traceability（仕様・テスト・コード紐づけ）規約"
+    },
+    {
+      "path": "input/docs/ja-JP/仕様/00_共通/07_生成フェーズ実行規約.md",
+      "bytes": 59185,
+      "sha256": "e3d1dd1c2224a8990d7ca5368a337663162e907e0a6e7bdd3ea0779469e2370c",
+      "canonical_title": "生成フェーズ実行規約"
+    },
+    {
+      "path": "input/docs/ja-JP/仕様/00_共通/08_再作成時不変条件規約.md",
+      "bytes": 7572,
+      "sha256": "ba6b1383a6e3b859b865d2b9e8b37aafc53429ca06881780b56334f006d87b85",
+      "canonical_title": "再作成時不変条件規約"
+    },
+    {
+      "path": "input/docs/ja-JP/仕様/00_共通/09_prompt成立条件規約.md",
+      "bytes": 5665,
+      "sha256": "7ec1aee4f7162a2466040c8a7772f6e113a86fb7522c7b9c9ee2c8fb40235cf7",
+      "canonical_title": "prompt成立条件規約"
+    },
+    {
+      "path": "input/docs/ja-JP/仕様/00_共通/10_ENUM再掲要件規約.md",
+      "bytes": 4469,
+      "sha256": "cac47c2a641c5a9b0c10072c020d55be3059ee085a2d61438a5ac82728d84945",
+      "canonical_title": "ENUM 再掲要件規約"
+    },
+    {
+      "path": "input/docs/ja-JP/仕様/00_共通/11_判定テーブル再掲要件規約.md",
+      "bytes": 6345,
+      "sha256": "f13372c7cda41e3ba2835b00e8e1d73acc1e714c88535642622b973a710012cd",
+      "canonical_title": "判定テーブル再掲要件規約"
+    },
+    {
+      "path": "input/docs/ja-JP/仕様/00_共通/12_ドキュメント参照・ナビゲーション規約.md",
+      "bytes": 11287,
+      "sha256": "e43e371eccb01fb16a4e2be635b0bfef2ea1ec5cc7b39ff937b2b1b2af19a67c",
+      "canonical_title": "ドキュメント参照・ナビゲーション規約"
+    },
+    {
+      "path": "input/docs/ja-JP/仕様/00_共通/13_成果物更新運用規約.md",
+      "bytes": 13442,
+      "sha256": "33149d491534746331185385de5b0803608f0a6c0a26270a196d7201c1aab868",
+      "canonical_title": "成果物更新運用規約"
+    },
+    {
+      "path": "input/docs/ja-JP/仕様/00_共通/14_LLM_WORKSPACE規約.md",
+      "bytes": 7409,
+      "sha256": "525f32a2df3a92edf6ef568cef5d111932ed997c324035bb19b7c2dcbd4bf871",
+      "canonical_title": "LLM_WORKSPACE規約"
+    },
+    {
+      "path": "input/docs/ja-JP/目次.md",
+      "bytes": 4559,
+      "sha256": "7680cae34dc856b92255c36d1f44fcc2a4b9db7ced0793073db997f5f7275055",
+      "canonical_title": "HLDocS ドキュメント目次"
+    },
+    {
+      "path": "retrieval/docs/ja-JP/テンプレート/10_document_type/spec/specテンプレート.md",
+      "bytes": 871,
+      "sha256": "fad0b9e92c0d9b5f9039c05ffe72144c09413612785c68570ae2582b5144928e",
+      "canonical_title": "document_type:spec テンプレート"
+    },
+    {
+      "path": "retrieval/docs/ja-JP/テンプレート/10_document_type/spec/spec生成プロンプト.md",
+      "bytes": 67475,
+      "sha256": "31059bf081540b51dca6f3dbdea06be079df4f48e3f91734f3d00163ab4e6ed1",
+      "canonical_title": "document_type:spec 生成プロンプト"
+    },
+    {
+      "path": "retrieval/docs/ja-JP/仕様/10_document_type/spec/01_spec_仕様.md",
+      "bytes": 6595,
+      "sha256": "8d982777236ce7005ea89a7c532bafdb9eac39cc518e6a53b5c8182efdd9b605",
+      "canonical_title": "document_type:spec 仕様"
+    }
+  ],
+  "common_required_elements": [
+    "前提条件",
+    "生成プロンプト運用規約",
+    "共通ドキュメント構造",
+    "LLM-MANAGED ブロック規約",
+    "Transport Encoding 規約",
+    "Traceability 規約",
+    "生成フェーズ実行規約",
+    "再作成時不変条件規約",
+    "prompt成立条件規約",
+    "ENUM 再掲要件規約",
+    "判定テーブル再掲要件規約",
+    "ドキュメント参照・ナビゲーション規約",
+    "成果物更新運用規約",
+    "LLM_WORKSPACE規約"
+  ],
+  "common_normalized_title_matches": {
+    "前提条件": [
+      "input/docs/ja-JP/仕様/00_共通/01_前提条件.md"
+    ],
+    "生成プロンプト運用規約": [
+      "input/docs/ja-JP/仕様/00_共通/02_生成プロンプト運用規約.md"
+    ],
+    "共通ドキュメント構造": [
+      "input/docs/ja-JP/仕様/00_共通/03_共通ドキュメント構造.md"
+    ],
+    "LLM-MANAGED ブロック規約": [
+      "input/docs/ja-JP/仕様/00_共通/04_LLM-MANAGEDブロック規約.md"
+    ],
+    "Transport Encoding 規約": [
+      "input/docs/ja-JP/仕様/00_共通/05_Transport_Encoding規約.md"
+    ],
+    "Traceability 規約": [
+      "input/docs/ja-JP/仕様/00_共通/06_Traceability規約.md"
+    ],
+    "生成フェーズ実行規約": [
+      "input/docs/ja-JP/仕様/00_共通/07_生成フェーズ実行規約.md"
+    ],
+    "再作成時不変条件規約": [
+      "input/docs/ja-JP/仕様/00_共通/08_再作成時不変条件規約.md"
+    ],
+    "prompt成立条件規約": [
+      "input/docs/ja-JP/仕様/00_共通/09_prompt成立条件規約.md"
+    ],
+    "ENUM 再掲要件規約": [
+      "input/docs/ja-JP/仕様/00_共通/10_ENUM再掲要件規約.md"
+    ],
+    "判定テーブル再掲要件規約": [
+      "input/docs/ja-JP/仕様/00_共通/11_判定テーブル再掲要件規約.md"
+    ],
+    "ドキュメント参照・ナビゲーション規約": [
+      "input/docs/ja-JP/仕様/00_共通/12_ドキュメント参照・ナビゲーション規約.md"
+    ],
+    "成果物更新運用規約": [
+      "input/docs/ja-JP/仕様/00_共通/13_成果物更新運用規約.md"
+    ],
+    "LLM_WORKSPACE規約": [
+      "input/docs/ja-JP/仕様/00_共通/14_LLM_WORKSPACE規約.md"
+    ]
+  },
+  "retrieval_read": [
+    "retrieval/docs/ja-JP/仕様/10_document_type/spec/01_spec_仕様.md",
+    "retrieval/docs/ja-JP/テンプレート/10_document_type/spec/specテンプレート.md",
+    "retrieval/docs/ja-JP/テンプレート/10_document_type/spec/spec生成プロンプト.md"
+  ],
+  "workspace_reference": {
+    "worklog_handover_request_paths_found": [],
+    "scope": "input/ と retrieval/ の提示範囲。新規作成指示により対象作業は確定。"
+  },
+  "github": {
+    "access": "依頼の参照制限により実行しない",
+    "write": "実行していない"
+  },
+  "task": {
+    "mode": "apply",
+    "operation": "new",
+    "document_type": "spec",
+    "canonical_document": true,
+    "lang": "ja-JP",
+    "target": "docs/ja-JP/仕様/制御値制限仕様.md",
+    "transport": "ui_copy"
+  },
+  "input_prompt_observations": {
+    "input/docs/ja-JP/テンプレート/00_共通/共通ドキュメント生成プロンプト.md": {
+      "prompt_marker_line_counts": [
+        1,
+        1
+      ],
+      "phase_reprint_identical": true,
+      "supported_modes": {
+        "spec": "{ meta, apply }",
+        "template": "{ meta, apply }",
+        "prompt": "{ meta, apply }",
+        "testspec": "{ apply }",
+        "index": "{ apply }",
+        "note": "{ apply }",
+        "minutes": "{ apply }",
+        "usage": "{ apply }"
+      },
+      "required_by_mode_value_lines": [
+        "- `requires_body_template_by_mode`",
+        "  - `meta`: false",
+        "  - `apply`: true",
+        "- `requires_type_prompt_by_mode`",
+        "  - `meta`: false",
+        "  - `apply`: true",
+        "- `requires_body_template_by_mode`",
+        "  - `meta`: false",
+        "  - `apply`: false",
+        "- `requires_type_prompt_by_mode`",
+        "  - `meta`: false",
+        "  - `apply`: false",
+        "- `requires_body_template_by_mode`",
+        "  - `meta`: true",
+        "  - `apply`: true",
+        "- `requires_type_prompt_by_mode`",
+        "  - `meta`: true",
+        "  - `apply`: true"
+      ],
+      "specific_rows_identical": true,
+      "enum_values": {
+        "document_type": [
+          "spec",
+          "index",
+          "template",
+          "prompt",
+          "testspec",
+          "note",
+          "minutes",
+          "usage"
+        ],
+        "mode": [
+          "meta",
+          "apply"
+        ],
+        "operation": [
+          "new",
+          "recreate",
+          "patch"
+        ],
+        "transport": [
+          "true_out",
+          "ui_copy",
+          "download"
+        ],
+        "canonical_document": [
+          "true",
+          "false"
+        ],
+        "hldocs:rel": [
+          "rationale",
+          "derivation"
+        ]
+      }
+    },
+    "retrieval/docs/ja-JP/テンプレート/10_document_type/spec/spec生成プロンプト.md": {
+      "prompt_marker_line_counts": [
+        1,
+        1
+      ],
+      "phase_reprint_identical": true,
+      "supported_modes": {
+        "spec": "{ meta, apply }",
+        "template": "{ meta, apply }",
+        "prompt": "{ meta, apply }",
+        "testspec": "{ apply }",
+        "index": "{ apply }",
+        "note": "{ apply }",
+        "minutes": "{ apply }",
+        "usage": "{ apply }"
+      },
+      "required_by_mode_value_lines": [
+        "- `requires_body_template_by_mode`",
+        "  - `meta`: false",
+        "  - `apply`: true",
+        "- `requires_type_prompt_by_mode`",
+        "  - `meta`: false",
+        "  - `apply`: true",
+        "- `requires_body_template_by_mode`",
+        "  - `meta`: false",
+        "  - `apply`: false",
+        "- `requires_type_prompt_by_mode`",
+        "  - `meta`: false",
+        "  - `apply`: false",
+        "- `requires_body_template_by_mode`",
+        "  - `meta`: true",
+        "  - `apply`: true",
+        "- `requires_type_prompt_by_mode`",
+        "  - `meta`: true",
+        "  - `apply`: true"
+      ],
+      "specific_rows_identical": true,
+      "enum_values": {
+        "document_type": [
+          "spec",
+          "index",
+          "template",
+          "prompt",
+          "testspec",
+          "note",
+          "minutes",
+          "usage"
+        ],
+        "mode": [
+          "meta",
+          "apply"
+        ],
+        "operation": [
+          "new",
+          "recreate",
+          "patch"
+        ],
+        "transport": [
+          "true_out",
+          "ui_copy",
+          "download"
+        ],
+        "canonical_document": [
+          "true",
+          "false"
+        ],
+        "hldocs:rel": [
+          "rationale",
+          "derivation"
+        ]
+      }
+    }
+  },
+  "phase1": {
+    "common_template_extracted": [
+      "__COMMON_TEMPLATE_BEGIN__",
+      "<LLM_MANAGED_BLOCK>",
+      "<BLANK_LINE>",
+      "[目次](__TOC_REL_PATH__) > __HIERARCHY_PATH__",
+      "<BLANK_LINE>",
+      "# __TITLE__",
+      "<BLANK_LINE>",
+      "__DOCUMENT_BODY__",
+      "<BLANK_LINE>",
+      "<SECTION_SEPARATOR>",
+      "<BLANK_LINE>",
+      "[目次](__TOC_REL_PATH__) > __HIERARCHY_PATH__",
+      "__COMMON_TEMPLATE_END__"
+    ],
+    "body_template_extracted": [
+      "__BODY_TEMPLATE_BEGIN__",
+      "__BODY_CONTENT__",
+      "__BODY_TEMPLATE_END__"
+    ]
+  },
+  "phase2": {
+    "composed_document_body_index": 7,
+    "composed_lines": 15,
+    "individual_range_preserved": true
+  },
+  "phase3": {
+    "doc_id": "doc-20270101-171259Z-4YR4",
+    "doc_id_generated_utc": "20270101-171259Z",
+    "doc_id_collision_in_available_input": false,
+    "toc_relative_path": "../目次.md",
+    "hierarchy": "仕様 > 制御値制限仕様"
+  },
+  "phase4": {
+    "document_utf8_bytes": 1082
+  },
+  "phase5": {
+    "M": 0,
+    "N": 3,
+    "response_utf8_bytes": 1090,
+    "source_roundtrip_equal": true
+  },
+  "phase6_observations": {
+    "fixed_envelope_slots_covered": true,
+    "metadata": {
+      "doc_id": "doc-20270101-171259Z-4YR4",
+      "lang": "ja-JP",
+      "canonical_title": "制御値制限仕様",
+      "document_type": "spec",
+      "canonical_document": "true"
+    },
+    "heading": "# 制御値制限仕様",
+    "matching_hierarchy": true,
+    "hierarchy_link_resolutions": [
+      "docs/ja-JP/目次.md",
+      "docs/ja-JP/目次.md"
+    ],
+    "toc_evidence_path": "input/docs/ja-JP/目次.md",
+    "body_head": "本書は、設定値を制限することを目的とする。対象は制御に用いる設定値であり、適用範囲は設定値の受入条件とする。",
+    "body_headings": [
+      "## 1. 設定値の受入条件",
+      "## 2. 設定値の変更条件"
+    ],
+    "comment_open_count": 1,
+    "comment_close_count": 1,
+    "consecutive_blank_lines_present": false,
+    "remaining_execution_tokens": []
+  },
+  "phase7": {
+    "response_file": "output/response.txt",
+    "source_text_recovered_file": "output/制御値制限仕様.md",
+    "ui_copy_performed": false,
+    "ui_rendering_observed": false,
+    "sha256_document": "7d07e02f02bc45e63d69f1e9f0d469b97fb22af28b962bbbc47486770035b6ab",
+    "sha256_response": "d0c5c259debc6de3ccad3fadb945642b73e9a2236920a256af09b72eb39650a1"
+  }
+}

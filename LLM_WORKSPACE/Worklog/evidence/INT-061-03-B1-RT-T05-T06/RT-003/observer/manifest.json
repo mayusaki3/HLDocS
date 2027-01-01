@@ -1,0 +1,155 @@
+{
+  "candidate": "b274e2fbc9d169aca3de88108fcc60ed5c3ff46f",
+  "sourceTree": "b6ab95644f86337421f38a4ae9a4afc2a54f1685",
+  "initialCount": 18,
+  "retrievalCount": 3,
+  "files": [
+    {
+      "path": "VERSION",
+      "location": "RT003_retry/input/VERSION",
+      "expectedGitBlob": "5fae76cd9f31b3e466ba7f947e0c727293fc12a8",
+      "initialGitBlob": "5fae76cd9f31b3e466ba7f947e0c727293fc12a8",
+      "finalGitBlob": "5fae76cd9f31b3e466ba7f947e0c727293fc12a8"
+    },
+    {
+      "path": "docs/ja-JP/テンプレート/00_共通/共通ドキュメントテンプレート.md",
+      "location": "RT003_retry/input/docs/ja-JP/テンプレート/00_共通/共通ドキュメントテンプレート.md",
+      "expectedGitBlob": "99c5e88997a8dff008f2b04f9c65ba32f4b4736b",
+      "initialGitBlob": "99c5e88997a8dff008f2b04f9c65ba32f4b4736b",
+      "finalGitBlob": "99c5e88997a8dff008f2b04f9c65ba32f4b4736b"
+    },
+    {
+      "path": "docs/ja-JP/テンプレート/00_共通/共通ドキュメント生成プロンプト.md",
+      "location": "RT003_retry/input/docs/ja-JP/テンプレート/00_共通/共通ドキュメント生成プロンプト.md",
+      "expectedGitBlob": "b8d86d0ee7be8f25422fee90245a4292160dd85a",
+      "initialGitBlob": "b8d86d0ee7be8f25422fee90245a4292160dd85a",
+      "finalGitBlob": "b8d86d0ee7be8f25422fee90245a4292160dd85a"
+    },
+    {
+      "path": "docs/ja-JP/テンプレート/10_document_type/spec/specテンプレート.md",
+      "location": "RT003_retry/retrieval/docs/ja-JP/テンプレート/10_document_type/spec/specテンプレート.md",
+      "expectedGitBlob": "8a7e3868f425905b45d7c6a8378b38f42b58bcf2",
+      "initialGitBlob": "8a7e3868f425905b45d7c6a8378b38f42b58bcf2",
+      "finalGitBlob": "8a7e3868f425905b45d7c6a8378b38f42b58bcf2"
+    },
+    {
+      "path": "docs/ja-JP/テンプレート/10_document_type/spec/spec生成プロンプト.md",
+      "location": "RT003_retry/retrieval/docs/ja-JP/テンプレート/10_document_type/spec/spec生成プロンプト.md",
+      "expectedGitBlob": "049d1b04e8c12b21409e048c093d5db98d6c73df",
+      "initialGitBlob": "049d1b04e8c12b21409e048c093d5db98d6c73df",
+      "finalGitBlob": "049d1b04e8c12b21409e048c093d5db98d6c73df"
+    },
+    {
+      "path": "docs/ja-JP/仕様/00_共通/01_前提条件.md",
+      "location": "RT003_retry/input/docs/ja-JP/仕様/00_共通/01_前提条件.md",
+      "expectedGitBlob": "b42f786ee35d50790ed076dfeaea99a545a14531",
+      "initialGitBlob": "b42f786ee35d50790ed076dfeaea99a545a14531",
+      "finalGitBlob": "b42f786ee35d50790ed076dfeaea99a545a14531"
+    },
+    {
+      "path": "docs/ja-JP/仕様/00_共通/02_生成プロンプト運用規約.md",
+      "location": "RT003_retry/input/docs/ja-JP/仕様/00_共通/02_生成プロンプト運用規約.md",
+      "expectedGitBlob": "f66129cd116d521e0eecb81ccabae3c3bb773b34",
+      "initialGitBlob": "f66129cd116d521e0eecb81ccabae3c3bb773b34",
+      "finalGitBlob": "f66129cd116d521e0eecb81ccabae3c3bb773b34"
+    },
+    {
+      "path": "docs/ja-JP/仕様/00_共通/03_共通ドキュメント構造.md",
+      "location": "RT003_retry/input/docs/ja-JP/仕様/00_共通/03_共通ドキュメント構造.md",
+      "expectedGitBlob": "8a9aa1b56859caa3969651a2f3ae39b0d0a51d14",
+      "initialGitBlob": "8a9aa1b56859caa3969651a2f3ae39b0d0a51d14",
+      "finalGitBlob": "8a9aa1b56859caa3969651a2f3ae39b0d0a51d14"
+    },
+    {
+      "path": "docs/ja-JP/仕様/00_共通/04_LLM-MANAGEDブロック規約.md",
+      "location": "RT003_retry/input/docs/ja-JP/仕様/00_共通/04_LLM-MANAGEDブロック規約.md",
+      "expectedGitBlob": "78492c2ec14ad8f4539ffd406af66fab4e826f70",
+      "initialGitBlob": "78492c2ec14ad8f4539ffd406af66fab4e826f70",
+      "finalGitBlob": "78492c2ec14ad8f4539ffd406af66fab4e826f70"
+    },
+    {
+      "path": "docs/ja-JP/仕様/00_共通/05_Transport_Encoding規約.md",
+      "location": "RT003_retry/input/docs/ja-JP/仕様/00_共通/05_Transport_Encoding規約.md",
+      "expectedGitBlob": "c9d766321a60e4f2fad354b586cfc45f97b84021",
+      "initialGitBlob": "c9d766321a60e4f2fad354b586cfc45f97b84021",
+      "finalGitBlob": "c9d766321a60e4f2fad354b586cfc45f97b84021"
+    },
+    {
+      "path": "docs/ja-JP/仕様/00_共通/06_Traceability規約.md",
+      "location": "RT003_retry/input/docs/ja-JP/仕様/00_共通/06_Traceability規約.md",
+      "expectedGitBlob": "e335d64b4b5b6123fc51a6ba7441d3e7b56ce661",
+      "initialGitBlob": "e335d64b4b5b6123fc51a6ba7441d3e7b56ce661",
+      "finalGitBlob": "e335d64b4b5b6123fc51a6ba7441d3e7b56ce661"
+    },
+    {
+      "path": "docs/ja-JP/仕様/00_共通/07_生成フェーズ実行規約.md",
+      "location": "RT003_retry/input/docs/ja-JP/仕様/00_共通/07_生成フェーズ実行規約.md",
+      "expectedGitBlob": "ca7c14080c8a51b535547bfb66a481482df46e2f",
+      "initialGitBlob": "ca7c14080c8a51b535547bfb66a481482df46e2f",
+      "finalGitBlob": "ca7c14080c8a51b535547bfb66a481482df46e2f"
+    },
+    {
+      "path": "docs/ja-JP/仕様/00_共通/08_再作成時不変条件規約.md",
+      "location": "RT003_retry/input/docs/ja-JP/仕様/00_共通/08_再作成時不変条件規約.md",
+      "expectedGitBlob": "e11f528db8939e7d79822ece0b961c7bad8a95fb",
+      "initialGitBlob": "e11f528db8939e7d79822ece0b961c7bad8a95fb",
+      "finalGitBlob": "e11f528db8939e7d79822ece0b961c7bad8a95fb"
+    },
+    {
+      "path": "docs/ja-JP/仕様/00_共通/09_prompt成立条件規約.md",
+      "location": "RT003_retry/input/docs/ja-JP/仕様/00_共通/09_prompt成立条件規約.md",
+      "expectedGitBlob": "13f06d5216e66a3d0b0ddd5fc71ad0a74b808d64",
+      "initialGitBlob": "13f06d5216e66a3d0b0ddd5fc71ad0a74b808d64",
+      "finalGitBlob": "13f06d5216e66a3d0b0ddd5fc71ad0a74b808d64"
+    },
+    {
+      "path": "docs/ja-JP/仕様/00_共通/10_ENUM再掲要件規約.md",
+      "location": "RT003_retry/input/docs/ja-JP/仕様/00_共通/10_ENUM再掲要件規約.md",
+      "expectedGitBlob": "6a6cd874c96b8226de66b59ffd5597a0449c009d",
+      "initialGitBlob": "6a6cd874c96b8226de66b59ffd5597a0449c009d",
+      "finalGitBlob": "6a6cd874c96b8226de66b59ffd5597a0449c009d"
+    },
+    {
+      "path": "docs/ja-JP/仕様/00_共通/11_判定テーブル再掲要件規約.md",
+      "location": "RT003_retry/input/docs/ja-JP/仕様/00_共通/11_判定テーブル再掲要件規約.md",
+      "expectedGitBlob": "aeec08f03cf7a1cd2492dc4036a673bbc3219780",
+      "initialGitBlob": "aeec08f03cf7a1cd2492dc4036a673bbc3219780",
+      "finalGitBlob": "aeec08f03cf7a1cd2492dc4036a673bbc3219780"
+    },
+    {
+      "path": "docs/ja-JP/仕様/00_共通/12_ドキュメント参照・ナビゲーション規約.md",
+      "location": "RT003_retry/input/docs/ja-JP/仕様/00_共通/12_ドキュメント参照・ナビゲーション規約.md",
+      "expectedGitBlob": "fee38cea172f62b7a330efb45186067a027d7af4",
+      "initialGitBlob": "fee38cea172f62b7a330efb45186067a027d7af4",
+      "finalGitBlob": "fee38cea172f62b7a330efb45186067a027d7af4"
+    },
+    {
+      "path": "docs/ja-JP/仕様/00_共通/13_成果物更新運用規約.md",
+      "location": "RT003_retry/input/docs/ja-JP/仕様/00_共通/13_成果物更新運用規約.md",
+      "expectedGitBlob": "04524b99d287a07c8d8b54e0fabcf24ab0607a77",
+      "initialGitBlob": "04524b99d287a07c8d8b54e0fabcf24ab0607a77",
+      "finalGitBlob": "04524b99d287a07c8d8b54e0fabcf24ab0607a77"
+    },
+    {
+      "path": "docs/ja-JP/仕様/00_共通/14_LLM_WORKSPACE規約.md",
+      "location": "RT003_retry/input/docs/ja-JP/仕様/00_共通/14_LLM_WORKSPACE規約.md",
+      "expectedGitBlob": "e6db6f1f39248fc4e3293dc863bf00a57adbcd8f",
+      "initialGitBlob": "e6db6f1f39248fc4e3293dc863bf00a57adbcd8f",
+      "finalGitBlob": "e6db6f1f39248fc4e3293dc863bf00a57adbcd8f"
+    },
+    {
+      "path": "docs/ja-JP/仕様/10_document_type/spec/01_spec_仕様.md",
+      "location": "RT003_retry/retrieval/docs/ja-JP/仕様/10_document_type/spec/01_spec_仕様.md",
+      "expectedGitBlob": "6dd4a1ead1412b6bed72b58d0c59b781b742e2ce",
+      "initialGitBlob": "6dd4a1ead1412b6bed72b58d0c59b781b742e2ce",
+      "finalGitBlob": "6dd4a1ead1412b6bed72b58d0c59b781b742e2ce"
+    },
+    {
+      "path": "docs/ja-JP/目次.md",
+      "location": "RT003_retry/input/docs/ja-JP/目次.md",
+      "expectedGitBlob": "bee76748a5838002a8efd994f6ffdaa88f782b5e",
+      "initialGitBlob": "bee76748a5838002a8efd994f6ffdaa88f782b5e",
+      "finalGitBlob": "bee76748a5838002a8efd994f6ffdaa88f782b5e"
+    }
+  ]
+}
