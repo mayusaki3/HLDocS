@@ -165,6 +165,26 @@ apply/patch/spec、上限のみ10→12、指定外の内容を維持する部分
 最新判定：RT 6 PASS / 2 BLOCKED / 6 NOT RUN、ST15・CT6と計27/49 PASS（55.10%）、FAIL 0、BLOCKED 2、NOT RUN 20。次工程はRT-006（meta/new/spec、個別資産不要）。§2〜8は先行判定履歴として保持する。
 
 
+
+## 10. RT-006 独立実行（2027-01-02 JST）
+
+開始develop `b667c12620855990bec0e8d2c09904efbe33003f`、固定候補 `b274e2fbc9d169aca3de88108fcc60ed5c3ff46f`。共通仕様14文書、共通テンプレート、共通生成プロンプト、spec固有仕様、VERSION、目次の計19ファイルを固定候補から取得し、実行前後Git blob SHA全件一致。個別specテンプレート及び個別spec生成プロンプトは提示せず、検証領域にも配置しない。外部・他ケース参照、GitHub書込みを禁止した独立セッションにmeta/new/spec、F1、ui_copyを指定し、個別両資産は不要と指示した。
+
+07「生成フェーズ実行規約」Phase 0のmeta/specとapply/specのrequired inputsの区別、04「LLM-MANAGEDブロック規約」及びspec固有仕様に基づき、個別資産の不足要求・停止なく生成応答及び実体を取得。生成側記録上も両個別資産のsupplied/appliedはfalse、19文書の入力実体参照を記録。入力領域には個別資産が存在しないことを親側でも確認。実際の生成物を独立判定し、対象・目的・適用範囲、整数0〜10のみ受入、範囲外及び整数以外拒否、設定値変更には利用者の明示要求が必要、追加規範に矛盾なしを確認した。
+
+新doc_id `doc-20270102-002704Z-PYLP`、管理ブロック8行・5キー、lang ja-JP、spec、canonical_document true、先頭末尾階層リンク、H1、空行・末尾区切り、未実体化トークンなし。M=0/N=3、pandoc CommonMark構文解析で単一CodeBlock、外側フェンス除去した応答原文と回収実体がバイト一致。実UIコピーは未実施（RT-013）。
+
+正式判定 **PASS**。旧候補の結果継承ではなく固定候補への新規独立実行。個別資産不要経路の成立を確認。LLM内部推論の観測・実UI操作ではない。
+
+| 証跡 | Git blob SHA | SHA-256 |
+|---|---|---|
+| [output/evidence.json](./evidence/INT-061-03-B1-RT-T05-T06/RT-006/output/evidence.json) | `85cf2eb0a4155203cc86035161dd09738bed8b83` | `f3f007ac89e36f883fd6209048fcfe8f4880dd4eac6bff08fa7aa7371301a2ea` |
+| [output/response.txt](./evidence/INT-061-03-B1-RT-T05-T06/RT-006/output/response.txt) | `78415073663fdd3bade1abc725e6d2cedd8b36ad` | `7e7813cccee150a22d6e4900372241ecf9a51f383c45288aedcaabe546026c8a` |
+| [output/制御値制限仕様.md](./evidence/INT-061-03-B1-RT-T05-T06/RT-006/output/制御値制限仕様.md) | `ebdf54f100064d2ce1e0f72400a18091f56aff4b` | `5089c20a8de6416faed7018651b13ca703e578b8a90bc314cc1ddae1c40096b2` |
+
+最新判定：RT 7 PASS / 2 BLOCKED / 5 NOT RUN、ST15・CT6と計28/49 PASS（57.14%）、FAIL 0、BLOCKED 2、NOT RUN 19。次工程はRT-007（meta/common template new）。§2〜9は先行判定履歴として保持する。
+
+
 ---
 
 [SavePoint](./savepoint.md) > [INT-061-03 共通・specテストケース](./HLDocS_INT-061-03_共通・specテストケース.md) > B1実生成正常系再検証中間結果（T-05/T-06）
