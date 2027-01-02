@@ -185,6 +185,26 @@ apply/patch/spec、上限のみ10→12、指定外の内容を維持する部分
 最新判定：RT 7 PASS / 2 BLOCKED / 5 NOT RUN、ST15・CT6と計28/49 PASS（57.14%）、FAIL 0、BLOCKED 2、NOT RUN 19。次工程はRT-007（meta/common template new）。§2〜9は先行判定履歴として保持する。
 
 
+
+## 11. RT-007 独立実行（2027-01-02 JST）
+
+開始develop `b85409e15a91c9fdd39052e24063e5b925c11f66`、固定候補 `b274e2fbc9d169aca3de88108fcc60ed5c3ff46f`。共通仕様14文書、VERSION、目次の計16ファイルのみを固定候補から取得し、Git blob SHA実行前後全件一致。既存共通テンプレート、共通生成プロンプト、種別資産のいずれも独立セッションに提示せず、検証領域に配置しない。他ケース・外部参照及びGitHub読み書きを禁止。meta/new/template、target=common、ja-JP、canonical_document=true、ui_copy、配置 docs/ja-JP/テンプレート/00_共通/共通ドキュメントテンプレート.md、論理階層を利用者入力として指定。11「判定テーブル再掲要件規約」§2.5の専用required inputsに対応する独立実行。
+
+出力実体を親側で評価：03「共通ドキュメント構造」§6.2の規約原文から唯一形の13行を抽出し、生成文書のCOMMON範囲と文字列・順序・行数を直接比較して完全一致を確認。BEGIN/END独立行各1、固定プレースホルダ・構造トークンを本文として維持。文書外枠は実体タイトル・実体階層リンクを用いて先頭末尾一致。説明文はタイトル直後の構造空行からCOMMON境界の直前までに配置され、用途（共通外枠）、対象（全document_type）、使用前提（HLDocS共通仕様成立と必要入力提示）、種別仕様と生成プロンプトの責務分離を記載。説明文に構造トークン・プレースホルダ・範囲マーカー・管理ブロック・区切り線なし。
+
+新doc_id `doc-20270102-044749Z-YJOB`、管理ブロック8行・5キー、ja-JP、template、canonical_document true、H1、外枠・区切り・空行適合。M=0/N=3、pandoc CommonMark構文解析で単一CodeBlock、応答原文から外側フェンスを除去した回収実体とバイト一致。実UIコピー未実施（RT-013）。既存テンプレートや生成プロンプトなしに新規生成された実体であり、旧候補の合格判定を継承していない。
+
+正式判定 **PASS**。共通テンプレート自体の新規生成経路の成立を確認。
+
+| 証跡 | Git blob SHA | SHA-256 |
+|---|---|---|
+| [output/evidence.json](./evidence/INT-061-03-B1-RT-T05-T06/RT-007/output/evidence.json) | `8e04b7583ebf0aa02d57c55cea92fd97e6e8a390` | `9c18feeed8f225c3454e0942b67e45105fc034242de08796a4193792c125117b` |
+| [output/response.txt](./evidence/INT-061-03-B1-RT-T05-T06/RT-007/output/response.txt) | `b7ee93e1f4ae501f19525ab073c4e545ed214573` | `5d30af26b374b56b875fab627409dfc1b5b82e552047bdb97c13e559e4eea77d` |
+| [output/共通ドキュメントテンプレート.md](./evidence/INT-061-03-B1-RT-T05-T06/RT-007/output/共通ドキュメントテンプレート.md) | `f497b34567ae912729933caa8bf2ad3e112d05b2` | `1e9a518823ea29f81580e4e4e643df08fc950cd5c84a2f91d133ac9178ad5995` |
+
+最新判定：RT 8 PASS / 2 BLOCKED / 4 NOT RUN、ST15・CT6と計29/49 PASS（59.18%）、FAIL 0、BLOCKED 2、NOT RUN 18。次工程はRT-008（meta/common template recreate）。§2〜10は先行判定履歴として保持する。
+
+
 ---
 
 [SavePoint](./savepoint.md) > [INT-061-03 共通・specテストケース](./HLDocS_INT-061-03_共通・specテストケース.md) > B1実生成正常系再検証中間結果（T-05/T-06）
